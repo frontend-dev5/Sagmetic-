@@ -10,63 +10,8 @@ import Services from "./components/pages/Services";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// export default function App() {
-//   const [active, setActive] = useState('robot');
-//   const [splashDone, setSplashDone] = useState(false);
-//   const footerRef = useRef(null);
-
-//   return (
-//     // <div className="min-h-screen w-full flex flex-col bg-slate-950 text-white">
-//     //   <div className="p-4 flex gap-3 z-10">
-//     //     <button
-//     //       type="button"
-//     //       onClick={() => setActive('shiba')}
-//     //       className={`px-4 py-2 rounded ${active === 'shiba' ? 'bg-amber-500 text-black' : 'bg-slate-800'}`}
-//     //     >
-//     //       Shiba Mascot
-//     //     </button>
-//     //     <button
-//     //       type="button"
-//     //       onClick={() => setActive('robot')}
-//     //       className={`px-4 py-2 rounded ${active === 'robot' ? 'bg-emerald-400 text-black' : 'bg-slate-800'}`}
-//     //     >
-//     //       Robot Mascot
-//     //     </button>
-//     //   </div>
-
-//     //   <div className="flex-1 w-full">
-//     //     {active === 'shiba' ? (
-//     //       <ShibaMascot className="w-full h-[calc(100vh-4.5rem)]" />
-//     //     ) : (
-//     //       <RobotMascot className="w-full h-[calc(100vh-4.5rem)]" />
-//     //     )}
-//     //   </div>
-//     // </div>
-//     <>
-//     {/* <Sagmetic/> */}
-//     {/* <AgencyLogoHero/> */}
-
-//     <FloatingMascotDock footerRef={footerRef} onSplashComplete={() => setSplashDone(true)}  />
-//     <SagmeticHero splashDone={splashDone}/>
-//     <AboutSagmeticSection/>
-//     <TechnologyExpertiseSection/>
-//     <ExpertiseSpotlightSection/>
-//     <AiSolutionsCaseStudySection/>
-//     <WhatWeDoSection/>
-//     <FeaturedWorkSection/>
-//     <AiWorkflowSection/>
-//     <StatsAndCtaSection/>
-//     <FaqSection/>
-//     <ContactAndFooterSection/>
-
-//     {/* <AiCircuitHeroBg/> */}
-//     </>
-//   );
-// }
-
-
-
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+function AppContent() {
+  const { pathname } = useLocation();
 
   // Jump to top on route change without fighting Lenis
   useEffect(() => {
@@ -90,10 +35,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<Services />} />
-      </Routes>
+      <AppContent />
     </BrowserRouter>
   );
 }
