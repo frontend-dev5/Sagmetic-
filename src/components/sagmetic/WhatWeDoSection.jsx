@@ -237,7 +237,7 @@ const handleListMouseLeave = () => {
       id="what-we-do"
       className="relative z-10 w-full bg-[#FFFFFF] text-[#000000] pt-28 pb-24 lg:pt-36 lg:pb-32 overflow-x-clip"
     >
-      <div className="max-w-[1800px] mx-auto px-4 sm:px-8 lg:px-14">
+      <div className="container-fluid ">
         {/* Section Heading: What We Do. */}
         <h2
           className="text-[#000000] mb-8 lg:mb-10"

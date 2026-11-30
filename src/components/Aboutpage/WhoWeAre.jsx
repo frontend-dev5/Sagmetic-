@@ -92,9 +92,9 @@ function WhoWeAre() {
 
           <div className="col-span-5 flex items-center">
             <div>
-              <h4 className="font-montserrat text-[20px] md:text-[25px] lg:text-[30px] font-bold text-black max-w-[300px]">
+              <h5 className="font-montserrat text-[20px] md:text-[25px] lg:text-[30px] font-bold text-black max-w-[300px]">
                 Welcome to <span className="text-[#DC2D26]">Sagmetic</span> Infotech
-              </h4>
+              </h5>
 
               <div className="text-[18px] text-[#807F7F] font-montserrat">
                 <p>

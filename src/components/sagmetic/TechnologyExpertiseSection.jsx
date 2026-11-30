@@ -130,6 +130,8 @@ export default function TechnologyExpertiseSection() {
       id="technology-expertise"
       className="relative z-10 w-full overflow-hidden bg-white text-[#000000] -mt-px pt-24 pb-20 lg:pt-32 lg:pb-24"
     >
+
+      <div className="container-fluid">
       {/* Circuit line starting flush at the top seam so it touches the line above with zero displacement */}
       <svg
         aria-hidden="true"
@@ -156,7 +158,7 @@ export default function TechnologyExpertiseSection() {
 
       <div className="relative z-10 max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-16">
         <div className="max-w-[1160px] mx-auto text-center">
-          <h2 className="overflow-visible font-futura-headline font-extrabold text-[#000000] text-[44px] leading-[1.05] sm:text-[78px] lg:text-[118px] lg:leading-[1.04] tracking-[0]">
+          <h2 className="overflow-visible font-futura-headline font-extrabold text-[#000000] tracking-[0]">
             <span ref={line1Ref} className="block">
               Bring To
             </span>
@@ -168,7 +170,7 @@ export default function TechnologyExpertiseSection() {
             </span>
             <span
               ref={line4Ref}
-              className="block font-instrument-serif italic font-normal text-[#DC2D26] text-[48px] sm:text-[82px] lg:text-[116px] lg:leading-[148px] tracking-[0]"
+              className="block font-instrument-serif italic font-normal text-[#DC2D26]  lg:leading-[148px] tracking-[0]"
             >
               AI Expertise
             </span>
@@ -187,6 +189,8 @@ export default function TechnologyExpertiseSection() {
           </p>
         </div>
       </div>
+      </div>
+
     </section>
   );
 }

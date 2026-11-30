@@ -235,14 +235,14 @@ export default function AiWorkflowSection({
         <div className="flex flex-col xl:flex-row xl:items-start justify-between gap-12 xl:gap-10">
           {/* Left Column: Bottom Part Heading + Instrument Serif "Workflow" */}
           <div className="xl:w-[430px] shrink-0">
-            <h2 className="font-futura-headline font-bold text-white text-[40px] leading-[48px] sm:text-[52px] sm:leading-[62px] lg:text-[60px] lg:leading-[73px] tracking-[-0.02em]">
+            <h3 className="font-futura-headline font-bold text-white text-[40px] leading-[48px] sm:text-[52px] sm:leading-[62px] lg:text-[60px] lg:leading-[73px] tracking-[-0.02em]">
               <span ref={bottomHeadingLine1Ref} className="block">
                 A Smarter,
               </span>
               <span ref={bottomHeadingLine2Ref} className="block">
                 AI-Augmented
               </span>
-            </h2>
+            </h3>
 
             <div
               ref={workflowWordRef}
