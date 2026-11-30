@@ -44,10 +44,7 @@ const FAQ_ITEMS = [
   },
 ];
 
-export default function FaqSection({
-  items = FAQ_ITEMS,
-  onViewAllClick,
-}) {
+export default function FaqSection({ items = FAQ_ITEMS, onViewAllClick }) {
   const sectionRef = useRef(null);
   const headerRef = useRef(null);
   const eyebrowRef = useRef(null);
@@ -120,7 +117,7 @@ export default function FaqSection({
                 duration: 0.2,
                 ease: "power2.out",
               },
-              0
+              0,
             );
           }
 
@@ -134,7 +131,7 @@ export default function FaqSection({
                 stagger: { each: 0.01, from: "start" },
                 ease: "power3.out",
               },
-              0.08
+              0.08,
             );
           }
 
@@ -148,7 +145,7 @@ export default function FaqSection({
                 duration: 0.24,
                 ease: "power2.out",
               },
-              0.16
+              0.16,
             );
           }
         }
@@ -183,7 +180,7 @@ export default function FaqSection({
                 duration: 0.36,
                 ease: "power2.out",
               },
-              idx * 0.04
+              idx * 0.04,
             );
           });
         }
@@ -239,130 +236,129 @@ export default function FaqSection({
         }}
       />
 
-      <div className="relative z-10 max-w-[1470px] mx-auto px-6 sm:px-10 lg:px-12">
-        {/* Header Row: Left Eyebrow + Headings | Right CTA Button */}
-        <div
-          ref={headerRef}
-          className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12 lg:mb-14"
-        >
-          <div>
-            {/* Get answers to questions: Montserrat, weight=600, size=14px, lh=100%, ls=0% */}
-            <p
-              ref={eyebrowRef}
-              className="text-[#DC2D26] text-[14px] leading-none tracking-[0] mb-3"
-              style={{
-                fontFamily: "'Montserrat', sans-serif",
-                fontWeight: 600,
-              }}
-            >
-              Get answers to questions
-            </p>
+      <div className="container">
+        <div className="relative z-10">
+          {/* Header Row: Left Eyebrow + Headings | Right CTA Button */}
+          <div
+            ref={headerRef}
+            className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-12 lg:mb-14"
+          >
+            <div>
+              {/* Get answers to questions: Montserrat, weight=600, size=14px, lh=100%, ls=0% */}
+              <p
+                ref={eyebrowRef}
+                className="text-[#DC2D26] text-[14px] leading-none tracking-[0] mb-3"
+                style={{
+                  fontFamily: "'Montserrat', sans-serif",
+                  fontWeight: 600,
+                }}
+              >
+                Get answers to questions
+              </p>
 
-            {/* Heading: Futura Now Headline, weight=700, size=60px, lh=73px, ls=-2% */}
-            <h2 className="overflow-visible font-futura-headline font-bold text-[#050505] text-[40px] leading-[48px] sm:text-[52px] sm:leading-[62px] lg:text-[60px] lg:leading-[73px] tracking-[-0.02em]">
-              <span ref={headingLine1Ref} className="block">
-                Frequently  Asked
-              </span>
-        
-            </h2>
+              {/* Heading: Futura Now Headline, weight=700, size=60px, lh=73px, ls=-2% */}
+              <h3 className="overflow-visible font-futura-headline font-bold text-[#050505] text-[40px] leading-[48px] sm:text-[52px] sm:leading-[62px] lg:text-[60px] lg:leading-[73px] tracking-[-0.02em]">
+                <span ref={headingLine1Ref} className="block">
+                  Frequently Asked
+                </span>
+              </h3>
 
-            {/* Questions: Instrument Serif, weight=400, size=60px, lh=100%, ls=0% */}
-            <div
-              ref={questionsWordRef}
-              className="overflow-visible font-instrument-serif italic font-normal text-[#DC2D26] text-[44px] sm:text-[54px] lg:text-[60px] leading-none tracking-[0] mt-1"
-            >
-              Questions
+              {/* Questions: Instrument Serif, weight=400, size=60px, lh=100%, ls=0% */}
+              <div
+                ref={questionsWordRef}
+                className="overflow-visible font-instrument-serif italic font-normal text-[#DC2D26] text-[44px] sm:text-[54px] lg:text-[60px] leading-none tracking-[0] mt-1"
+              >
+                Questions
+              </div>
             </div>
+
+            {/* Right Button: width=172px, height=54px, radius=160px, bg=#DC2D26 */}
+            <button
+              ref={viewAllBtnRef}
+              type="button"
+              onClick={onViewAllClick}
+              className="w-[172px] h-[54px] rounded-[160px] bg-[#DC2D26] hover:bg-[#c3231d] active:scale-[0.98] transition-[background-color,transform] duration-200 text-white text-[13px] font-medium flex items-center justify-center shrink-0 cursor-pointer shadow-[0_10px_24px_rgba(220,45,38,0.22)] will-change-transform"
+              style={{ fontFamily: "'Montserrat', sans-serif" }}
+            >
+              View All FAQs
+            </button>
           </div>
 
-          {/* Right Button: width=172px, height=54px, radius=160px, bg=#DC2D26 */}
-          <button
-            ref={viewAllBtnRef}
-            type="button"
-            onClick={onViewAllClick}
-            className="w-[172px] h-[54px] rounded-[160px] bg-[#DC2D26] hover:bg-[#c3231d] active:scale-[0.98] transition-[background-color,transform] duration-200 text-white text-[13px] font-medium flex items-center justify-center shrink-0 cursor-pointer shadow-[0_10px_24px_rgba(220,45,38,0.22)] will-change-transform"
-            style={{ fontFamily: "'Montserrat', sans-serif" }}
+          {/* 2-Column Questions Grid (705px max card width, 149px min height, 25px radius, #DC2D261C 11% border) */}
+          <div
+            ref={gridRef}
+            className="grid grid-cols-1 xl:grid-cols-2 items-start gap-6 lg:gap-7 justify-items-center"
           >
-            View All FAQs
-          </button>
-        </div>
+            {items.map((item, idx) => {
+              const isOpen = openId === item.id;
 
-        {/* 2-Column Questions Grid (705px max card width, 149px min height, 25px radius, #DC2D261C 11% border) */}
-        <div
-          ref={gridRef}
-          className="grid grid-cols-1 xl:grid-cols-2 items-start gap-6 lg:gap-7 justify-items-center"
-        >
-          {items.map((item, idx) => {
-            const isOpen = openId === item.id;
-
-            return (
-              <div
-                key={item.id}
-                ref={(el) => {
-                  cardRefs.current[idx] = el;
-                }}
-                style={{
-                  borderColor: "rgba(220, 45, 38, 0.11)",
-                }}
-                className="w-full max-w-[705px] min-h-[149px] rounded-[25px] border bg-white px-6 sm:px-8 py-6 flex flex-col justify-center will-change-transform"
-              >
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  aria-controls={`faq-panel-${item.id}`}
-                  onClick={() => handleToggleItem(item.id, idx)}
-                  className="w-full flex items-center justify-between gap-5 text-left cursor-pointer group"
-                >
-                  <span
-                    className="text-[#111111] text-[18px] sm:text-[21px] leading-[1.35] font-medium group-hover:text-[#DC2D26] transition-colors"
-                    style={{ fontFamily: "'Montserrat', sans-serif" }}
-                  >
-                    {item.question}
-                  </span>
-
-                  <span
-                    aria-hidden="true"
-                    className={`shrink-0 w-9 h-9 rounded-full border border-[#DC2D26]/25 flex items-center justify-center text-[#111111] transition-transform duration-300 ${
-                      isOpen ? "rotate-180 border-[#DC2D26] text-[#DC2D26]" : ""
-                    }`}
-                  >
-                    <svg
-                      viewBox="0 0 20 20"
-                      fill="none"
-                      className="w-4 h-4"
-                    >
-                      <path
-                        d="M5 7.5L10 12.5L15 7.5"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </span>
-                </button>
-
+              return (
                 <div
-                  id={`faq-panel-${item.id}`}
+                  key={item.id}
                   ref={(el) => {
-                    panelRefs.current[idx] = el;
+                    cardRefs.current[idx] = el;
                   }}
-                  style={{ height: 0, opacity: 0 }}
-                  className="overflow-hidden"
+                  style={{
+                    borderColor: "rgba(220, 45, 38, 0.11)",
+                  }}
+                  className="w-full max-w-[705px] min-h-[149px] rounded-[25px] border bg-white px-6 sm:px-8 py-6 flex flex-col justify-center will-change-transform"
                 >
-                  <p
-                    className="pt-4 pr-2 text-[#524E4E] text-[15px] sm:text-[16px] leading-[25px]"
-                    style={{
-                      fontFamily: "'Montserrat', sans-serif",
-                      fontWeight: 400,
-                    }}
+                  <button
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-panel-${item.id}`}
+                    onClick={() => handleToggleItem(item.id, idx)}
+                    className="w-full flex items-center justify-between gap-5 text-left cursor-pointer group"
                   >
-                    {item.answer}
-                  </p>
+                    <span
+                      className="text-[#111111] text-[18px] sm:text-[21px] leading-[1.35] font-medium group-hover:text-[#DC2D26] transition-colors"
+                      style={{ fontFamily: "'Montserrat', sans-serif" }}
+                    >
+                      {item.question}
+                    </span>
+
+                    <span
+                      aria-hidden="true"
+                      className={`shrink-0 w-9 h-9 rounded-full border border-[#DC2D26]/25 flex items-center justify-center text-[#111111] transition-transform duration-300 ${
+                        isOpen
+                          ? "rotate-180 border-[#DC2D26] text-[#DC2D26]"
+                          : ""
+                      }`}
+                    >
+                      <svg viewBox="0 0 20 20" fill="none" className="w-4 h-4">
+                        <path
+                          d="M5 7.5L10 12.5L15 7.5"
+                          stroke="currentColor"
+                          strokeWidth="1.8"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    </span>
+                  </button>
+
+                  <div
+                    id={`faq-panel-${item.id}`}
+                    ref={(el) => {
+                      panelRefs.current[idx] = el;
+                    }}
+                    style={{ height: 0, opacity: 0 }}
+                    className="overflow-hidden"
+                  >
+                    <p
+                      className="pt-4 pr-2 text-[#524E4E] text-[15px] sm:text-[16px] leading-[25px]"
+                      style={{
+                        fontFamily: "'Montserrat', sans-serif",
+                        fontWeight: 400,
+                      }}
+                    >
+                      {item.answer}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

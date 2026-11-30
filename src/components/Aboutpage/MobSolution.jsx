@@ -102,7 +102,7 @@ function MobSolution() {
                             What We do
                         </span>
                     </div>
-                    <h2
+                    <h3
                         ref={headingRef}
                         aria-label={text}
                         className="max-w-[980px] leading-tight font-montserrat text-[28px] sm:text-[36px] md:text-[45px] lg:text-[56px] font-extrabold text-black"
@@ -126,7 +126,7 @@ function MobSolution() {
                                 </span>
                             ))}
                         </span>
-                    </h2>
+                    </h3>
 
                     <div className='grid grid-cols-12 mt-12'>
                         <div className='col-span-6 flex flex-col justify-between '>

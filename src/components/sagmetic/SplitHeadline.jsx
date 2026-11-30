@@ -1,6 +1,6 @@
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { SplitText } from 'gsap/SplitText';
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { SplitText } from "gsap/SplitText";
 
 gsap.registerPlugin(SplitText);
 
@@ -9,6 +9,7 @@ export default function SplitHeadline({ agencyRef, splashDone = true }) {
   const boldLine1Ref = useRef(null);
   const boldLine2Ref = useRef(null);
   const serifLineRef = useRef(null);
+  const boldLine3Ref = useRef(null);
 
   useEffect(() => {
     const root = headingRef.current;
@@ -23,6 +24,7 @@ export default function SplitHeadline({ agencyRef, splashDone = true }) {
     let splitLine1;
     let splitLine2;
     let splitSerif;
+    let splitLine3;
 
     const run = async () => {
       if (document.fonts?.ready) {
@@ -31,27 +33,30 @@ export default function SplitHeadline({ agencyRef, splashDone = true }) {
       if (cancelled || !headingRef.current) return;
 
       ctx = gsap.context(() => {
-        splitLine1 = SplitText.create(boldLine1Ref.current, { type: 'chars' });
-        splitLine2 = SplitText.create(boldLine2Ref.current, { type: 'chars' });
-        splitSerif = SplitText.create(serifLineRef.current, { type: 'chars' });
+        splitLine1 = SplitText.create(boldLine1Ref.current, { type: "chars" });
+        splitLine2 = SplitText.create(boldLine2Ref.current, { type: "chars" });
+        splitSerif = SplitText.create(serifLineRef.current, { type: "chars" });
+        splitLine3 = SplitText.create(boldLine3Ref.current, {
+          type: "chars",
+        });
 
         const allChars = [
           ...(splitLine1.chars || []),
           ...(splitLine2.chars || []),
+          ...(splitLine3.chars || []),
           ...(splitSerif.chars || []),
         ];
-
         gsap.fromTo(
           root,
-          { x: -64, opacity: 0, visibility: 'visible' },
+          { x: -64, opacity: 0, visibility: "visible" },
           {
             x: 0,
             opacity: 1,
-            visibility: 'visible',
+            visibility: "visible",
             duration: 0.9,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity,visibility',
-          }
+            ease: "power3.out",
+            clearProps: "transform,opacity,visibility",
+          },
         );
 
         if (allChars.length > 0) {
@@ -60,18 +65,18 @@ export default function SplitHeadline({ agencyRef, splashDone = true }) {
             {
               y: (idx) => (idx % 2 === 0 ? -36 : 36),
               opacity: 0,
-              visibility: 'visible',
+              visibility: "visible",
             },
             {
               y: 0,
               opacity: 1,
-              visibility: 'visible',
+              visibility: "visible",
               duration: 0.65,
               delay: 0.06,
-              stagger: { each: 0.02, from: 'start' },
-              ease: 'power3.out',
-              clearProps: 'transform,opacity,visibility',
-            }
+              stagger: { each: 0.02, from: "start" },
+              ease: "power3.out",
+              clearProps: "transform,opacity,visibility",
+            },
           );
         }
       }, root);
@@ -84,12 +89,13 @@ export default function SplitHeadline({ agencyRef, splashDone = true }) {
       splitLine1?.revert();
       splitLine2?.revert();
       splitSerif?.revert();
+      splitLine3?.revert();
       ctx?.revert();
     };
   }, [splashDone]);
 
   const shouldHideBeforeReveal =
-    typeof window !== 'undefined' && window.innerWidth >= 1024 && !splashDone;
+    typeof window !== "undefined" && window.innerWidth >= 1024 && !splashDone;
 
   return (
     <h1
@@ -98,19 +104,22 @@ export default function SplitHeadline({ agencyRef, splashDone = true }) {
       className="overflow-visible font-futura-headline font-extrabold text-white text-[56px] leading-[54px] sm:text-[104px] sm:leading-[96px] lg:text-[92px] lg:leading-[84px] xl:text-[112px] xl:leading-[100px] 2xl:text-[166px] 2xl:leading-[148px]"
     >
       <span ref={boldLine1Ref} className="block">
-        AI-Powered
+        AI-Powered Digital
       </span>
       <span ref={boldLine2Ref} className="block">
-        Creative
+        Solutions That Move 
+      </span>
+      <span ref={boldLine3Ref} className="block">
+        Businesses
       </span>
       <span
         ref={(node) => {
           serifLineRef.current = node;
           if (agencyRef) agencyRef.current = node;
         }}
-        className="inline-block font-instrument-serif italic font-normal text-[#DE2D26] text-[56px] leading-[54px] sm:text-[104px] sm:leading-[96px] lg:text-[92px] lg:leading-[84px] xl:text-[112px] xl:leading-[100px] 2xl:text-[166px] 2xl:leading-[148px] will-change-transform"
+        className="block font-instrument-serif italic mt-[-60px] font-normal text-[#DE2D26] text-[56px] leading-[54px] sm:text-[104px] sm:leading-[96px] lg:text-[92px] lg:leading-[84px] xl:text-[112px] xl:leading-[100px] 2xl:text-[166px] 2xl:leading-[148px] will-change-transform"
       >
-        Agency
+        Forward
       </span>
     </h1>
   );

@@ -1,12 +1,12 @@
+
 import { useEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import Lenis from "lenis";
-import "lenis/dist/lenis.css";
 
 import Home from "./components/pages/Home";
 import Services from "./components/pages/Services";
+import About from "./components/pages/About";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -28,6 +28,7 @@ function AppContent() {
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/services" element={<Services />} />
+      <Route path="/About" element={<About />} />
     </Routes>
   );
 }
