@@ -549,42 +549,94 @@ html::-webkit-scrollbar {
     max-width: 1170px;
   }
 
-  .container-fluid {
-    padding: 30px;
+}
+
+
+/* Testimonial Swiper */
+
+.testimonial-swiper {
+  width: 100%;
+  overflow: hidden;
+}
+
+.testimonial-swiper .swiper-slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.testimonial-image {
+  width: 70px;
+  height: 70px;
+  opacity: 0.8;
+  transform: scale(0.85);
+  transition: all 0.5s ease;
+}
+
+/* Active Center Image */
+
+.testimonial-swiper .swiper-slide-active .testimonial-image {
+  width: 102px;
+  height: 102px;
+  opacity: 1;
+  transform: scale(1);
+  border: 3px solid #9d3037;
+  padding: 3px;
+}
+
+@media (max-width:575px){
+  .testimonial-image {
+  width: 50px;
+  height: 50px;
+ 
+}
+
+/* Active Center Image */
+
+.testimonial-swiper .swiper-slide-active .testimonial-image {
+  width: 85px;
+  height: 85px;
+
+}
+
+}
+/* Testimonial Content Animation */
+
+.testimonial-info {
+  animation: testimonialFade 0.5s ease both;
+}
+
+@keyframes testimonialFade {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
   }
 
-  h1,
-  h2 {
-    font-size: 80px;
-
-  }
-
-  /* h1 span,
-  h2 span {
-    font-size: 116px;
-    font-family: 'Instrument Serif';
-    font-style: italic;
-  } */
-
-  h3 {
-    font-size: 52px;
-  }
-
-  h4 {
-    font-size: 70px;
-  }
-
-  h5 {
-    font-size: 40px;
-  }
-
-  h6 {
-    font-size: 20px;
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 
-@media(max-width:991px) {
-  .container-fluid {
-    padding: 15px;
+
+
+
+.marquee-track {
+  width: max-content;
+  animation: marqueeMove 25s linear infinite;
+  will-change: transform;
+}
+
+@keyframes marqueeMove {
+  from {
+    transform: translateX(0);
   }
+
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.service-marquee:hover .marquee-track {
+  animation-play-state: paused;
 }
