@@ -1,5 +1,5 @@
 
-import React, { useEffect, useRef } from "react";
+import React, { useLayoutEffect ,useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -10,102 +10,133 @@ function MobSolution() {
     const pathRef = useRef(null);
 
     useEffect(() => {
-        const ctx = gsap.context(() => {
-            const path = pathRef.current;
-            const length = path.getTotalLength();
+  const ctx = gsap.context(() => {
+    const path = pathRef.current;
+    const length = path.getTotalLength();
 
-            // Initial SVG stroke state
-            gsap.set(path, {
-                strokeDasharray: length,
-                strokeDashoffset: length,
-                fillOpacity: 0,
+    gsap.set(path, {
+      strokeDasharray: length,
+      strokeDashoffset: length,
+      fillOpacity: 0,
+    });
+
+    const tl = gsap.timeline({
+      repeat: -1,
+      repeatDelay: 0.5,
+      yoyo: true,
+    });
+
+    tl.to(path, {
+      strokeDashoffset: 0,
+      duration: 1.8,
+      ease: "power2.inOut",
+    });
+
+    tl.to(
+      path,
+      {
+        fillOpacity: 1,
+        duration: 0.6,
+        ease: "power1.out",
+      },
+      "-=0.3"
+    );
+
+  }, iconRef);
+
+  return () => ctx.revert();
+}, []);
+
+    // ------- 
+    const headingRef = useRef(null);
+
+    const text =
+        "Web and mobile solution company that ensures effective digital presence.";
+
+    const words = text.split(" ");
+    useEffect(() => {
+        const heading = headingRef.current;
+
+        if (!heading) return;
+
+        const ctx = gsap.context(() => {
+            const letters = heading.querySelectorAll(".char");
+
+            gsap.set(letters, {
+                opacity: 0,
+                y: 70,
+                rotateX: -90,
+                transformOrigin: "50% 50%",
             });
 
-            // Draw animation
-            const tl = gsap.timeline({
+            gsap.to(letters, {
+                opacity: 1,
+                y: 0,
+                rotateX: 0,
+                duration: 1,
+                stagger: 0.035,
+                ease: "none",
+
                 scrollTrigger: {
-                    trigger: iconRef.current,
+                    trigger: heading,
                     start: "top 85%",
-                    toggleActions: "play none none none",
+                    end: "bottom 35%",
+                    scrub: 1,
+                    markers: false,
                 },
             });
 
-            tl.to(path, {
-                strokeDashoffset: 0,
-                duration: 1.8,
-                ease: "power2.inOut",
-            });
-
-            // Fill gradient after drawing
-            tl.to(path, {
-                fillOpacity: 1,
-                duration: 0.6,
-                ease: "power1.out",
-            }, "-=0.3");
-
-        }, iconRef);
+        }, heading);
 
         return () => ctx.revert();
     }, []);
 
-    // ------- 
-      const headingRef = useRef(null);
 
-  const text =
-    "Web and mobile solution company that ensures effective digital presence.";
-
-  const words = text.split(" ");
-
-  useEffect(() => {
-    const heading = headingRef.current;
-
-    if (!heading) return;
-
+    const paragraphRef = useRef(null);
+    useLayoutEffect(() => {
     const ctx = gsap.context(() => {
-      const letters = heading.querySelectorAll(".char");
+        const paragraphs = paragraphRef.current.querySelectorAll("p");
 
-      gsap.set(letters, {
-        opacity: 0,
-        y: 70,
-        rotateX: -90,
-        transformOrigin: "50% 50%",
-      });
-
-      gsap.to(letters, {
-        opacity: 1,
-        y: 0,
-        rotateX: 0,
-        duration: 0.8,
-        stagger: 0.035,
-        ease: "back.out(1.5)",
-
-        scrollTrigger: {
-          trigger: heading,
-          start: "top 85%",
-          toggleActions: "play none none none",
-          once: true,
-        },
-      });
-    }, heading);
+        gsap.fromTo(
+            paragraphs,
+            {
+                autoAlpha: 0,
+                y: 40,
+            },
+            {
+                autoAlpha: 1,
+                y: 0,
+                duration: 1,
+                stagger: 0.2,
+                ease: "power3.out",
+                scrollTrigger: {
+                    trigger: paragraphRef.current,
+                    start: "top 70%",
+                    end: "bottom 50%",
+                    scrub: 1,
+                    markers: false,
+                },
+            }
+        );
+    }, paragraphRef);
 
     return () => ctx.revert();
-  }, []);
-
-
+}, []);
+    
 
     return (
         <>
-            <section className='pb-[120px] px-[15px] md:px-[30px] lg:px-[50px]'>
-                <div className='container'>
+            <section className='max-md:pb-[50px] max-lg:pb-[70px] max-xl:pb-[100px] pb-[120px] '>
+                <div className='max-w-[1290px] mx-auto px-[50px] max-md:px-[15px] max-lg:px-[30px]'>
                     <div className="mb-3">
                         <span className="font-montserrat text-[14px] text-[#DC2D26] font-semibold">
                             What We do
                         </span>
                     </div>
-                    <h2
+                    <h4
                         ref={headingRef}
                         aria-label={text}
-                        className="max-w-[980px] leading-tight font-montserrat text-[28px] sm:text-[36px] md:text-[45px] lg:text-[56px] font-extrabold text-black"
+                        className="max-w-[980px] leading-tight font-montserrat max-md:text-[28px] max-lg:text-[36px] max-xl:text-[45px] text-[56px] font-extrabold text-black"
                     >
                         <span className="sr-only">{text}</span>
 
@@ -126,10 +157,9 @@ function MobSolution() {
                                 </span>
                             ))}
                         </span>
-                    </h2>
-
-                    <div className='grid grid-cols-12 mt-12'>
-                        <div className='col-span-6 flex flex-col justify-between '>
+                    </h4>
+                    <div className='grid grid-cols-12 max-lg:mt-7 mt-12'>
+                        <div className='max-lg:col-span-12 max-xl:col-span-4 col-span-6 flex max-lg:flex-row max-lg:mb-7 flex-col justify-between '>
 
                             <div ref={iconRef}>
                                 <svg
@@ -180,8 +210,10 @@ function MobSolution() {
                                 />
                             </div>
                         </div>
-                        <div className='col-span-6'>
-                            <div className='text-[18px] text-[#807F7F] font-montserrat '>
+                        <div className=' max-lg:col-span-12 max-xl:col-span-8 col-span-6'>
+                            <div
+                             ref={paragraphRef}
+                            className='max-md:text-[16px] text-[18px] text-[#807F7F] font-montserrat '>
                                 <p>
                                     We take great pride in our work and strive to deliver exceptional results with every project we undertake. Our web development team has expertise in creating stunning websites that are both aesthetically pleasing and user-friendly. Our web design team focuses on designing websites that are both visually appealing and functional, making sure they provide a wonderful user experience. We also provide digital marketing services that help businesses get their message across to the right audience. Our team of professionals can help businesses enhance their online presence and draw in more clients through social media marketing and search engine optimization.
                                 </p>
