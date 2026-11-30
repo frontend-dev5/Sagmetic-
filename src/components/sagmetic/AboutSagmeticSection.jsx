@@ -12,11 +12,7 @@ const CAPABILITIES = [
   "Performance & SEO",
 ];
 
-function MetaMaskHoverButton({
-  children,
-  onClick,
-  variant = "primary",
-}) {
+function MetaMaskHoverButton({ children, onClick, variant = "primary" }) {
   const isPrimary = variant === "primary";
 
   return (
@@ -167,7 +163,7 @@ export default function AboutSagmeticSection({
               duration: isCompact ? 0.35 : 0.25,
               ease: "power2.out",
             },
-            0
+            0,
           );
         }
 
@@ -179,7 +175,7 @@ export default function AboutSagmeticSection({
             duration: isCompact ? 0.35 : 0.18,
             ease: "power2.out",
           },
-          0.04
+          0.04,
         ).to(
           eyebrowLineRef.current,
           {
@@ -187,7 +183,7 @@ export default function AboutSagmeticSection({
             duration: isCompact ? 0.45 : 0.25,
             ease: "power2.out",
           },
-          0.06
+          0.06,
         );
 
         tl.to(
@@ -199,7 +195,7 @@ export default function AboutSagmeticSection({
             stagger: { each: isCompact ? 0.008 : 0.012, from: "start" },
             ease: "power3.out",
           },
-          0.1
+          0.1,
         )
           .to(
             paraLines,
@@ -210,7 +206,7 @@ export default function AboutSagmeticSection({
               stagger: isCompact ? 0.06 : 0.07,
               ease: "power3.out",
             },
-            0.22
+            0.22,
           )
           .to(
             '[data-about-cta="true"]',
@@ -220,7 +216,7 @@ export default function AboutSagmeticSection({
               duration: isCompact ? 0.4 : 0.22,
               ease: "power2.out",
             },
-            0.34
+            0.34,
           );
 
         tl.to(
@@ -232,7 +228,7 @@ export default function AboutSagmeticSection({
             duration: isCompact ? 0.5 : 0.35,
             ease: "power3.out",
           },
-          isCompact ? 0.28 : 0.2
+          isCompact ? 0.28 : 0.2,
         ).to(
           '[data-about-cap="true"]',
           {
@@ -242,7 +238,7 @@ export default function AboutSagmeticSection({
             stagger: 0.05,
             ease: "power3.out",
           },
-          isCompact ? 0.36 : 0.28
+          isCompact ? 0.36 : 0.28,
         );
 
         if (sideLineRef.current) {
@@ -253,7 +249,7 @@ export default function AboutSagmeticSection({
               duration: isCompact ? 0.45 : 0.3,
               ease: "power2.out",
             },
-            isCompact ? 0.42 : 0.36
+            isCompact ? 0.42 : 0.36,
           );
         }
 
@@ -272,8 +268,8 @@ export default function AboutSagmeticSection({
             start: "top 86%",
             once: true,
           },
-          true
-        )
+          true,
+        ),
       );
 
       // Large Desktop (>= 1280px): scrubbed reveal with tighter scroll end so text finishes while in view
@@ -285,8 +281,8 @@ export default function AboutSagmeticSection({
             end: "top 20%",
             scrub: 0.5,
           },
-          false
-        )
+          false,
+        ),
       );
     };
 
@@ -328,123 +324,138 @@ export default function AboutSagmeticSection({
       </svg>
 
       {/* 1600px Page Container */}
-      <div className="relative z-10 max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-16">
-        {/* Top Eyebrow + Hairline */}
-        <div className="flex items-center gap-6 mb-10 lg:mb-12">
-          <span
-            data-about-eyebrow="true"
-            className="text-[12px] font-medium tracking-[0.02em] text-[#DC2D26] shrink-0"
-            style={{ fontFamily: "'Montserrat', sans-serif" }}
-          >
-            About Sagmetic Infotech
-          </span>
-          <div
-            ref={eyebrowLineRef}
-            className="h-px flex-1 bg-zinc-200/90"
-          />
-        </div>
+      <div className="container-fluid">
+        <div className="relative z-10">
+          {/* Top Eyebrow + Hairline */}
+          <div className="flex items-center gap-6 mb-10 lg:mb-12">
+            <span
+              data-about-eyebrow="true"
+              className="text-[12px] font-medium tracking-[0.02em] text-[#DC2D26] shrink-0"
+              style={{ fontFamily: "'Montserrat', sans-serif" }}
+            >
+              About Sagmetic Infotech
+            </span>
+            <div ref={eyebrowLineRef} className="h-px flex-1 bg-zinc-200/90" />
+          </div>
 
-        {/* Main Content: Left Column + Right Arch Card */}
-        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-12 lg:gap-10">
-          <div className="flex-1 min-w-0 max-w-[980px]">
-            <h2 className="overflow-visible font-futura-headline font-bold text-[#050505] text-[36px] leading-[1.12] sm:text-[48px] xl:text-[60px] xl:leading-[73px] tracking-[-0.02em]">
-              <span ref={headingLine1Ref} className="block xl:whitespace-nowrap">
-                We Design, Code &amp; Build Smart{" "}
+          {/* Main Content: Left Column + Right Arch Card */}
+          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-12 lg:gap-10">
+            <div className="flex-1 min-w-0 max-w-[980px]">
+              <h3 className="overflow-visible font-futura-headline font-bold text-[#050505] text-[36px] leading-[1.12] sm:text-[48px] xl:text-[60px] xl:leading-[73px] tracking-[-0.02em]">
                 <span
-                  aria-hidden="true"
-                  className="inline-flex items-center justify-center w-8 h-8 xl:w-9 xl:h-9 rounded-full bg-[#DC2D26] text-white text-base align-middle ml-1"
+                  ref={headingLine1Ref}
+                  className="block xl:whitespace-nowrap"
                 >
-                  ✦
+                  We Design, Code &amp; Build Smart{" "}
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex items-center justify-center w-8 h-8 xl:w-9 xl:h-9 rounded-full bg-[#DC2D26] text-white text-base align-middle ml-1"
+                  >
+                    ✦
+                  </span>
                 </span>
-              </span>
-              <span ref={headingLine2Ref} className="block xl:whitespace-nowrap">
-                Digital Experiences with the{" "}
-                <span className="font-instrument-serif italic font-normal text-[#DC2D26] text-[42px] sm:text-[54px] xl:text-[66px] xl:leading-[73px] tracking-[-0.02em]">
-                  Power of AI.
+                <span
+                  ref={headingLine2Ref}
+                  className="block xl:whitespace-nowrap"
+                >
+                  Digital Experiences with the{" "}
+                  <span className="font-instrument-serif italic font-normal text-[#DC2D26] text-[42px] sm:text-[54px] xl:text-[66px] xl:leading-[73px] tracking-[-0.02em]">
+                    Power of AI.
+                  </span>
                 </span>
-              </span>
-            </h2>
+              </h3>
 
-            <p
-              ref={paraRef}
-              className="mt-6 max-w-[660px] text-[#3F3F46] text-[18px] leading-[28px] sm:text-[22px] sm:leading-[32px] tracking-[0]"
-              style={{
-                fontFamily: "'Montserrat', sans-serif",
-                fontWeight: 400,
-              }}
-            >
-              A next-gen creative &amp; technology agency combining design,
-              development and artificial intelligence to help brands create
-              smarter, faster and more impactful digital products.
-            </p>
-
-            <div
-              data-about-cta="true"
-              className="mt-9 flex flex-wrap items-center gap-4"
-            >
-              <MetaMaskHoverButton variant="primary" onClick={onBuildClick}>
-                Let&apos;s Build Together
-              </MetaMaskHoverButton>
-
-              <MetaMaskHoverButton
-                variant="secondary"
-                onClick={onExploreAiClick}
+              <p
+                ref={paraRef}
+                className="mt-6 max-w-[660px] text-[#3F3F46] text-[18px] leading-[28px] sm:text-[20px] sm:leading-[32px] tracking-[0]"
+                style={{
+                  fontFamily: "'Montserrat', sans-serif",
+                  fontWeight: 400,
+                }}
               >
-                Explore AI Solutions
-              </MetaMaskHoverButton>
-            </div>
-          </div>
+                At Sagmetic, we believe great digital experiences are built
+                through the right combination of creativity, strategy, and
+                technology.
+                <br />
+                We are a digital solutions company focused on helping businesses
+                transform ideas into meaningful digital products. Our approach
+                goes beyond designing attractive interfaces. We focus on
+                creating solutions that are functional, user-friendly, scalable,
+                and aligned with real business objectives.
+                <br />
+                Whether you need a new website, a custom application, AI-powered
+                automation, or a stronger digital presence, we bring the
+                expertise and problem-solving mindset to make it happen.
+              </p>
 
-          {/* Right Column: Arch Side Box */}
-          <div className="w-full lg:w-auto flex justify-center lg:justify-end shrink-0">
-            <div
-              ref={archCardRef}
-              className="relative w-full max-w-[414px] lg:w-[414px] h-[381px] border border-[#DC2D26]/35 bg-[#DC2D26]/[0.02] rounded-tl-[230px] rounded-tr-[230px] rounded-bl-[10px] rounded-br-[10px] px-6 pt-20 pb-8 flex flex-col items-center justify-center text-center"
-            >
-              <div className="-top-3 right-3 absolute w-14 h-14 flex items-center justify-center">
-                <img
-                  src="/images/logo.png"
-                  alt=""
-                  aria-hidden="true"
-                  className="max-h-11 w-auto object-contain"
-                />
+              <div
+                data-about-cta="true"
+                className="mt-9 flex flex-wrap items-center gap-4"
+              >
+                <MetaMaskHoverButton variant="primary" onClick={onBuildClick}>
+                  Let&apos;s Build Together
+                </MetaMaskHoverButton>
+
+                <MetaMaskHoverButton
+                  variant="secondary"
+                  onClick={onExploreAiClick}
+                >
+                  Explore AI Solutions
+                </MetaMaskHoverButton>
               </div>
+            </div>
 
-              <ul className="space-y-3 text-[#DC2D26] font-instrument-serif text-[26px] sm:text-[30px] leading-[1.2]">
-                {CAPABILITIES.map((item) => (
-                  <li key={item} data-about-cap="true">
-                    {item}
-                  </li>
-                ))}
-              </ul>
+            {/* Right Column: Arch Side Box */}
+            <div className="w-full lg:w-auto flex justify-center lg:justify-end shrink-0">
+              <div
+                ref={archCardRef}
+                className="relative w-full max-w-[414px] lg:w-[414px] h-[381px] border border-[#DC2D26]/35 bg-[#DC2D26]/[0.02] rounded-tl-[230px] rounded-tr-[230px] rounded-bl-[10px] rounded-br-[10px] px-6 pt-20 pb-8 flex flex-col items-center justify-center text-center"
+              >
+                <div className="-top-3 right-3 absolute w-14 h-14 flex items-center justify-center">
+                  <img
+                    src="/images/logo.png"
+                    alt=""
+                    aria-hidden="true"
+                    className="max-h-11 w-auto object-contain"
+                  />
+                </div>
+
+                <ul className="space-y-3 text-[#DC2D26] font-instrument-serif text-[26px] sm:text-[30px] leading-[1.2]">
+                  {CAPABILITIES.map((item) => (
+                    <li key={item} data-about-cap="true">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
-        </div>
 
-        {/* Flush Sideline Below Box: Touches bottom of box and runs all the way through bottom spacing */}
-        <div className="w-full h-[120px] lg:h-[160px] leading-none">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 1600 160"
-            preserveAspectRatio="none"
-            className="block w-full h-full overflow-visible"
-          >
-            <path
-              d="M 1297 0 L 1297 56 L 1382 96 L 1380 160"
-              fill="none"
-              stroke="rgba(220,45,38,0.12)"
-              strokeWidth="1.5"
-            />
-            <path
-              ref={sideLineRef}
-              d="M 1297 0 L 1297 56 L 1380 96 L 1380 160"
-              fill="none"
-              stroke="#DC2D26"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
+          {/* Flush Sideline Below Box: Touches bottom of box and runs all the way through bottom spacing */}
+          <div className="w-full h-[120px] lg:h-[160px] leading-none">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 1600 160"
+              preserveAspectRatio="none"
+              className="block w-full h-full overflow-visible"
+            >
+              <path
+                d="M 1297 0 L 1297 56 L 1382 96 L 1380 160"
+                fill="none"
+                stroke="rgba(220,45,38,0.12)"
+                strokeWidth="1.5"
+              />
+              <path
+                ref={sideLineRef}
+                d="M 1297 0 L 1297 56 L 1380 96 L 1380 160"
+                fill="none"
+                stroke="#DC2D26"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
         </div>
       </div>
     </section>

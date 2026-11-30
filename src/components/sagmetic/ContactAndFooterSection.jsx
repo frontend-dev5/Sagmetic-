@@ -252,12 +252,12 @@ export default function ContactAndFooterSection({
 
             {/* Top Copy: Futura Now Headline 40px/73px/-2% + Instrument Serif 40px/100%/0% #DC2D26 */}
             <div className="relative z-10">
-              <h2
+              <h5
                 ref={headlineRef}
                 className="overflow-visible font-futura-headline font-bold text-white text-[34px] leading-[46px] sm:text-[40px] sm:leading-[73px] tracking-[-0.02em]"
               >
                 Don&apos;t be shy,
-              </h2>
+              </h5>
               <div
                 ref={sayHiRef}
                 className="overflow-visible font-instrument-serif italic font-normal text-[#DC2D26] text-[36px] sm:text-[40px] leading-none tracking-[0] -mt-1"
@@ -474,7 +474,7 @@ export default function ContactAndFooterSection({
               {FOOTER_COLUMNS.map((col) => (
                 <div key={col.title}>
                   {/* Services and other: Montserrat, weight=600, size=20px, lh=30px, ls=0% */}
-                  <h3
+                  <h6
                     className="text-white text-[20px] leading-[30px] tracking-[0] mb-3"
                     style={{
                       fontFamily: "'Montserrat', sans-serif",
@@ -482,7 +482,7 @@ export default function ContactAndFooterSection({
                     }}
                   >
                     {col.title}
-                  </h3>
+                  </h6>
 
                   {col.type === "contact" ? (
                     <div
