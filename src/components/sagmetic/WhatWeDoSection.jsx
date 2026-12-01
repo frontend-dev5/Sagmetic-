@@ -65,32 +65,34 @@ export default function WhatWeDoSection({
   const emblemQuickRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
-const getLabelOnlyChars = (targetText) => {
-  const cleanUpper = String(targetText || "").toUpperCase();
-  // Keep only unique non-space characters from the target label itself
-  const uniqueChars = Array.from(new Set(cleanUpper.replace(/\s+/g, "").split("")));
-  return uniqueChars.length > 0 ? uniqueChars.join("") : cleanUpper;
-};
+  const getLabelOnlyChars = (targetText) => {
+    const cleanUpper = String(targetText || "").toUpperCase();
+    // Keep only unique non-space characters from the target label itself
+    const uniqueChars = Array.from(
+      new Set(cleanUpper.replace(/\s+/g, "").split("")),
+    );
+    return uniqueChars.length > 0 ? uniqueChars.join("") : cleanUpper;
+  };
 
-const scrambleServiceLabel = (index, targetText) => {
-  const labelEl = labelRefs.current[index];
-  if (!labelEl) return;
+  const scrambleServiceLabel = (index, targetText) => {
+    const labelEl = labelRefs.current[index];
+    if (!labelEl) return;
 
-  const ownLabelChars = getLabelOnlyChars(targetText);
+    const ownLabelChars = getLabelOnlyChars(targetText);
 
-  gsap.killTweensOf(labelEl);
-  gsap.to(labelEl, {
-    duration: 0.9,
-    ease: "power2.out",
-    scrambleText: {
-      text: targetText,
-      chars: ownLabelChars,
-      revealDelay: 0.22,
-      speed: 0.35,
-    },
-    overwrite: "auto",
-  });
-};
+    gsap.killTweensOf(labelEl);
+    gsap.to(labelEl, {
+      duration: 0.9,
+      ease: "power2.out",
+      scrambleText: {
+        text: targetText,
+        chars: ownLabelChars,
+        revealDelay: 0.22,
+        speed: 0.35,
+      },
+      overwrite: "auto",
+    });
+  };
 
   const moveHighlightToRow = (index, instant = false) => {
     const listEl = listWrapRef.current;
@@ -128,7 +130,7 @@ const scrambleServiceLabel = (index, targetText) => {
           duration: 0.45,
           ease: "back.out(1.5)",
           overwrite: "auto",
-        }
+        },
       );
     }
   };
@@ -137,120 +139,112 @@ const scrambleServiceLabel = (index, targetText) => {
     moveHighlightToRow(activeIndex, false);
   }, [activeIndex]);
 
- useEffect(() => {
-  const root = sectionRef.current;
-  if (!root) return;
+  useEffect(() => {
+    const root = sectionRef.current;
+    if (!root) return;
 
-  const ctx = gsap.context(() => {
-    moveHighlightToRow(0, true);
+    const ctx = gsap.context(() => {
+      moveHighlightToRow(0, true);
 
-    if (emblemRef.current) {
-      gsap.set(emblemRef.current, {
-        transformPerspective: 800,
-        rotateX: 0,
-        rotateY: 0,
+      if (emblemRef.current) {
+        gsap.set(emblemRef.current, {
+          transformPerspective: 800,
+          rotateX: 0,
+          rotateY: 0,
+        });
+
+        emblemQuickRef.current = {
+          x: gsap.quickTo(emblemRef.current, "x", {
+            duration: 0.35,
+            ease: "power2.out",
+          }),
+          y: gsap.quickTo(emblemRef.current, "y", {
+            duration: 0.35,
+            ease: "power2.out",
+          }),
+        };
+      }
+
+      gsap.from('[data-tech-item="true"]', {
+        y: 22,
+        autoAlpha: 0,
+        duration: 0.55,
+        stagger: { amount: 0.35, from: "start" },
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: '[data-tech-grid="true"]',
+          start: "top 85%",
+          once: true,
+        },
       });
+    }, root);
 
-      emblemQuickRef.current = {
-        x: gsap.quickTo(emblemRef.current, "x", {
-          duration: 0.35,
-          ease: "power2.out",
-        }),
-        y: gsap.quickTo(emblemRef.current, "y", {
-          duration: 0.35,
-          ease: "power2.out",
-        }),
-      };
-    }
+    const handleResize = () => moveHighlightToRow(activeIndex, true);
+    window.addEventListener("resize", handleResize);
 
-    gsap.from('[data-tech-item="true"]', {
-      y: 22,
-      autoAlpha: 0,
-      duration: 0.55,
-      stagger: { amount: 0.35, from: "start" },
-      ease: "power3.out",
-      scrollTrigger: {
-        trigger: '[data-tech-grid="true"]',
-        start: "top 85%",
-        once: true,
-      },
-    });
-  }, root);
-
-  const handleResize = () => moveHighlightToRow(activeIndex, true);
-  window.addEventListener("resize", handleResize);
-
-  return () => {
-    window.removeEventListener("resize", handleResize);
-    ctx.revert();
-  };
-}, []);
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      ctx.revert();
+    };
+  }, []);
 
   const handleRowHover = (idx, service) => {
     setActiveIndex(idx);
     scrambleServiceLabel(idx, service.label);
   };
 
-const handleListMouseMove = (e) => {
-  const q = emblemQuickRef.current;
-  const listEl = listWrapRef.current;
-  const emblemEl = emblemRef.current;
-  if (!q || !listEl || !emblemEl) return;
+  const handleListMouseMove = (e) => {
+    const q = emblemQuickRef.current;
+    const listEl = listWrapRef.current;
+    const emblemEl = emblemRef.current;
+    if (!q || !listEl || !emblemEl) return;
 
-  const rect = listEl.getBoundingClientRect();
-  const normX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-  const normY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+    const rect = listEl.getBoundingClientRect();
+    const normX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+    const normY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
 
-  q.x(normX * 14);
-  q.y(normY * 10);
+    q.x(normX * 14);
+    q.y(normY * 10);
 
-  gsap.to(emblemEl, {
-    rotateY: normX * 12,
-    rotateX: -normY * 10,
-    duration: 0.35,
-    ease: "power2.out",
-    overwrite: "auto",
-  });
-};
+    gsap.to(emblemEl, {
+      rotateY: normX * 12,
+      rotateX: -normY * 10,
+      duration: 0.35,
+      ease: "power2.out",
+      overwrite: "auto",
+    });
+  };
 
-const handleListMouseLeave = () => {
-  const q = emblemQuickRef.current;
-  const emblemEl = emblemRef.current;
-  if (!q || !emblemEl) return;
+  const handleListMouseLeave = () => {
+    const q = emblemQuickRef.current;
+    const emblemEl = emblemRef.current;
+    if (!q || !emblemEl) return;
 
-  q.x(0);
-  q.y(0);
+    q.x(0);
+    q.y(0);
 
-  gsap.to(emblemEl, {
-    rotateY: 0,
-    rotateX: 0,
-    duration: 0.35,
-    ease: "power2.out",
-    overwrite: "auto",
-  });
-};
+    gsap.to(emblemEl, {
+      rotateY: 0,
+      rotateX: 0,
+      duration: 0.35,
+      ease: "power2.out",
+      overwrite: "auto",
+    });
+  };
   const currentService = services[activeIndex] || services[0];
 
   return (
     <section
       ref={sectionRef}
       id="what-we-do"
-      className="relative z-10 w-full bg-[#FFFFFF] text-[#000000] pt-28 pb-24 lg:pt-36 lg:pb-32 overflow-x-clip"
+      className="relative z-10 w-full bg-[#FFFFFF] text-[#000000] pt-28 pb-24  overflow-x-clip"
     >
       <div className="container-fluid ">
+        
         {/* Section Heading: What We Do. */}
-        <h2
-          className="text-[#000000] mb-8 lg:mb-10"
-          style={{
-            fontFamily: "'Montserrat', sans-serif",
-            fontWeight: 700,
-            fontSize: "26px",
-            lineHeight: "100%",
-            letterSpacing: "0%",
-          }}
-        >
-          What We Do.
-        </h2>
+        <h6 className="font-['Montserrat',sans-serif] font-bold text-[26px] text-black mb-8 lg:mb-10">
+          Everything You Need to Build, Grow & Innovate.
+        </h6>
 
         {/* Rows Wrapper with Gliding #DC2D26 Highlight Bar & Hover Scramble */}
         <div

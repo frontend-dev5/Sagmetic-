@@ -1,214 +1,107 @@
-import { useEffect, useRef } from "react";
+
+import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SplitText } from "gsap/SplitText";
+// import "../path/to/ExpertiseSpotlightSection.css";
 
-gsap.registerPlugin(ScrollTrigger, SplitText);
+gsap.registerPlugin(ScrollTrigger);
+
+const slides = [
+  {
+    badge: "Our Approach",
+    heading: "Understand",
+    description:
+      "We begin by understanding your business, audience, challenges, and objectives to identify the right direction.",
+  },
+  {
+    badge: "Our Strategy",
+    heading: "Strategize",
+    description:
+      "We develop a clear strategy that aligns technology, creativity, and innovation with your business goals.",
+  },
+  {
+    badge: "Our Execution",
+    heading: "Create",
+    description:
+      "Our team transforms ideas into meaningful digital experiences using modern technologies and thoughtful design.",
+  },
+  {
+    badge: "Our Commitment",
+    heading: "Deliver",
+    description:
+      "We deliver scalable solutions, measure performance, and continuously improve to create lasting business value.",
+  },
+];
 
 export default function ExpertiseSpotlightSection({
   imageSrc = "/images/section4.png",
-  badgeText = "AI + Development",
-  headingText = "Web & Mobile Development",
-  descriptionText = "Build intelligent, scalable and high-performance web and mobile apps with modern tech and AI-powered capabilities like automation, content generation and smart personalization.",
-  buttonText = "View Work",
+  headingText = "Understand",
   bottomLineText = "AI Assistant Integration | Automation & Workflows | Smart Analytics",
-  onViewWorkClick,
 }) {
   const sectionRef = useRef(null);
   const expandWrapRef = useRef(null);
-  const leftLineRef = useRef(null);
-  const rightLineRef = useRef(null);
-  const glassBoxRef = useRef(null);
-  const headingRef = useRef(null);
-  const paraRef = useRef(null);
-  const ctaRef = useRef(null);
   const bottomLineRef = useRef(null);
 
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  // Autoplay Slider
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % slides.length);
+    }, 3500);
+
+    return () => clearInterval(interval);
+  }, []);
+
+  // Main Section Animation
   useEffect(() => {
     const root = sectionRef.current;
     if (!root) return;
 
-    let isCancelled = false;
-    let ctx;
+    const ctx = gsap.context(() => {
+      gsap.set(expandWrapRef.current, {
+        scale: 0.88,
+        y: 36,
+        autoAlpha: 0,
+        transformOrigin: "center center",
+      });
 
-    const init = async () => {
-      if (document.fonts?.ready) {
-        await document.fonts.ready;
-      }
-      if (isCancelled) return;
+      gsap.set(bottomLineRef.current, {
+        y: 18,
+        autoAlpha: 0,
+      });
 
-      ctx = gsap.context(() => {
-        const splitHeading = SplitText.create(headingRef.current, {
-          type: "chars",
-        });
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: root,
+          start: "top 102%",
+          end: "bottom 38%",
+          scrub: 0.65,
+        },
+      });
 
-        const headingChars = splitHeading.chars || [];
+      tl.to(expandWrapRef.current, {
+        scale: 1,
+        y: 0,
+        autoAlpha: 1,
+        duration: 0.6,
+        ease: "power3.out",
+      }).to(
+        bottomLineRef.current,
+        {
+          y: 0,
+          autoAlpha: 1,
+          duration: 0.3,
+          ease: "power2.out",
+        },
+        0.35
+      );
+    }, root);
 
-        [leftLineRef.current, rightLineRef.current].forEach((path) => {
-          if (!path) return;
-          const len = path.getTotalLength();
-          gsap.set(path, {
-            strokeDasharray: len,
-            strokeDashoffset: len,
-          });
-        });
-
-        gsap.set(expandWrapRef.current, {
-          scale: 0.88,
-          y: 36,
-          autoAlpha: 0,
-          transformOrigin: "center center",
-        });
-
-        gsap.set(glassBoxRef.current, {
-          y: 26,
-          autoAlpha: 0,
-        });
-
-        gsap.set('[data-spotlight-badge="true"]', {
-          y: 14,
-          autoAlpha: 0,
-        });
-
-        gsap.set(headingChars, {
-          y: 20,
-          autoAlpha: 0,
-        });
-
-        gsap.set(paraRef.current, {
-          y: 20,
-          autoAlpha: 0,
-        });
-
-        gsap.set(ctaRef.current, {
-          y: 16,
-          autoAlpha: 0,
-        });
-
-        gsap.set(bottomLineRef.current, {
-          y: 18,
-          autoAlpha: 0,
-        });
-
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: root,
-            start: "top 102%",
-            end: "bottom 38%",
-            scrub: 0.65,
-          },
-        });
-
-        if (leftLineRef.current) {
-          tl.to(
-            leftLineRef.current,
-            {
-              strokeDashoffset: 0,
-              duration: 0.45,
-              ease: "none",
-            },
-            0,
-          );
-        }
-
-        if (rightLineRef.current) {
-          tl.to(
-            rightLineRef.current,
-            {
-              strokeDashoffset: 0,
-              duration: 0.45,
-              ease: "none",
-            },
-            0.05,
-          );
-        }
-
-        tl.to(
-          expandWrapRef.current,
-          {
-            scale: 1,
-            y: 0,
-            autoAlpha: 1,
-            duration: 0.38,
-            ease: "power3.out",
-          },
-          0.04,
-        )
-          .to(
-            glassBoxRef.current,
-            {
-              y: 0,
-              autoAlpha: 1,
-              duration: 0.28,
-              ease: "power3.out",
-            },
-            0.2,
-          )
-          .to(
-            '[data-spotlight-badge="true"]',
-            {
-              y: 0,
-              autoAlpha: 1,
-              duration: 0.18,
-              ease: "power2.out",
-            },
-            0.26,
-          )
-          .to(
-            headingChars,
-            {
-              y: 0,
-              autoAlpha: 1,
-              duration: 0.28,
-              stagger: { each: 0.01, from: "start" },
-              ease: "power3.out",
-            },
-            0.3,
-          )
-          .to(
-            paraRef.current,
-            {
-              y: 0,
-              autoAlpha: 1,
-              duration: 0.26,
-              ease: "power3.out",
-            },
-            0.38,
-          )
-          .to(
-            ctaRef.current,
-            {
-              y: 0,
-              autoAlpha: 1,
-              duration: 0.2,
-              ease: "power2.out",
-            },
-            0.46,
-          )
-          .to(
-            bottomLineRef.current,
-            {
-              y: 0,
-              autoAlpha: 1,
-              duration: 0.24,
-              ease: "power2.out",
-            },
-            0.5,
-          );
-
-        return () => {
-          splitHeading.revert();
-        };
-      }, root);
-    };
-
-    init();
-
-    return () => {
-      isCancelled = true;
-      ctx?.revert();
-    };
+    return () => ctx.revert();
   }, []);
+
+  const currentSlide = slides[activeSlide];
 
   return (
     <section
@@ -216,144 +109,62 @@ export default function ExpertiseSpotlightSection({
       id="expertise-spotlight"
       className="relative z-20 w-full overflow-hidden -mt-6 lg:-mt-8 -mb-24 lg:-mb-32 py-4 flex justify-center"
     >
-
-        {/* Left & Right ScrollTrigger Lines */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 1600 920"
-          preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-0 w-full h-full z-10"
-        >
-          <path
-            d="M 64 0 L 64 340 L 96 372 L 96 920"
-            fill="none"
-            stroke="#DC2D26"
-            strokeOpacity="0.15"
-            strokeWidth="1.5"
-          />
-          <path
-            ref={leftLineRef}
-            d="M 64 0 L 64 340 L 96 372 L 96 920"
-            fill="none"
-            stroke="#DC2D26"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-
-          <path
-            d="M 1536 0 L 1536 340 L 1504 372 L 1504 920"
-            fill="none"
-            stroke="#DC2D26"
-            strokeOpacity="0.15"
-            strokeWidth="1.5"
-          />
-          <path
-            ref={rightLineRef}
-            d="M 1536 0 L 1536 340 L 1504 372 L 1504 920"
-            fill="none"
-            stroke="#DC2D26"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-        </svg>
-      <div className="container">
-        {/* Expanding 1798px x 828px Frame, radius 25px */}
+      <div className="container-fluid">
         <div
           ref={expandWrapRef}
-          className="relative z-20 w-[100%] min-h-[560px] sm:min-h-[680px] lg:h-[828px] rounded-[25px] overflow-hidden flex flex-col justify-between px-4 sm:px-10 lg:px-16 pt-12 pb-6 will-change-transform"
+          className="relative z-20 w-full min-h-[560px] sm:min-h-[680px] lg:h-[828px] rounded-[25px] overflow-hidden flex flex-col justify-between px-4 sm:px-10 lg:px-16 pt-12 pb-6 will-change-transform"
         >
-          {/* Background Media Only */}
+          {/* Background Image */}
           <img
             src={imageSrc}
             alt={headingText}
             className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center z-0"
           />
 
-          {/* Right-Aligned 585px x 563px Blur-Only Box (no added background fill) */}
-          <div className="relative z-10 my-auto flex justify-center lg:justify-end lg:pr-[6%] xl:pr-[9%]">
-            <div
-              className="w-full max-w-[585px] min-h-[420px] lg:w-[585px] lg:h-[563px] rounded-[20px] p-[2px] shrink-0 bg-transparent backdrop-blur-md border-2 border-gray-500/50 "
-              // style={{
-              //   background:
-              //     "linear-gradient(155deg, #FFFFFF 0%, #CCCCCC 50%, #999999 100%)",
-              // }}
-            >
-              <div
-                ref={glassBoxRef}
-                className="w-full h-full rounded-[18px] px-7 py-9 sm:px-11 flex flex-col items-center justify-center text-center"
-                style={{
-                  backgroundColor: "transparent",
-                  backdropFilter: "blur(44px)",
-                  WebkitBackdropFilter: "blur(44px)",
-                }}
-              >
-                {/* Tag Box: 195px x 40px, radius 3px, border 0.5px (#DC2D266B 42%, #DC2D261A 10%), bg (#DE2D26, #FFFFFF) */}
-                <div
-                  data-spotlight-badge="true"
-                  className="w-[195px] h-[40px] rounded-[3px] p-[0.5px] flex items-center"
-                  // style={{
-                  //   background:
-                  //     "linear-gradient(90deg, rgba(220,45,38,0.42) 0%, rgba(220,45,38,0.10) 100%)",
-                  // }}
-                >
-                  <div className="w-full h-full rounded-[2.5px] flex items-center justify-center px-2  backdrop-blur-md">
-                    <span
-                      className="text-[#DC2D26] truncate"
-                      style={{
-                        fontFamily: "'Montserrat', sans-serif",
-                        fontWeight: 600,
-                        fontSize: "18px",
-                        lineHeight: "100%",
-                        letterSpacing: "0%",
-                      }}
-                    >
-                      {badgeText}
-                    </span>
-                  </div>
-                </div>
+          {/* Slider */}
+          {/* Slider */}
+<div className="relative z-10 my-auto flex justify-center lg:justify-end">
+  <div className="moving-slider w-full max-w-[585px] rounded-[20px] border border-white/20 backdrop-blur-[10px] bg-[#0000003d]" >
+    <div
+      key={activeSlide}
+      className="slider-bx min-h-[360px] w-full p-[35px] flex flex-col justify-between animate-[slideFade_0.6s_ease_both]"
+    >
+      {/* Badge */}
+      <span
+        className="inline-flex self-start rounded-[3px] border-[0.5px] border-transparent px-[13px] py-[9px] text-[#DC2D26] text-[18px] font-normal font-['Montserrat'] max-3xl:text-[13px] max-3xl:px-[11px]"
+        style={{
+          background:
+            "linear-gradient(90deg, rgba(222,45,38,0.1) 50%, rgba(255,255,255,0.1) 100%) padding-box, linear-gradient(90deg, rgba(220,45,38,0.21) 0%, rgba(220,45,38,0.05) 100%) border-box",
+        }}
+      >
+        {currentSlide.badge}
+      </span>
 
-                {/* Heading: Futura Now Headline, 700, 40px, lh 50px, ls 0% */}
-                <h3
-                  ref={headingRef}
-                  className="mt-6 max-w-[460px] font-futura-headline font-bold text-[#FFFFFF] text-[30px] leading-[38px] sm:text-[40px] sm:leading-[50px] tracking-[0]"
-                >
-                  {headingText}
-                </h3>
+      {/* Content */}
+      <div className="mt-[45px]">
+        <h5 className="mb-[18px] text-white font-['Futura_Now_Headline'] text-[clamp(32px,4vw,48px)] font-normal leading-[1.1] h5-40">
+          {currentSlide.heading}
+        </h5>
 
-                {/* Paragraph: Montserrat, 400, 20px, lh 32px, ls 0% */}
-                <p
-                  ref={paraRef}
-                  className="mt-4 max-w-[480px] text-[#FFFFFF] text-[16px] leading-[26px] sm:text-[20px] sm:leading-[32px] tracking-[0]"
-                  style={{
-                    fontFamily: "'Montserrat', sans-serif",
-                    fontWeight: 400,
-                  }}
-                >
-                  {descriptionText}
-                </p>
+        <p className="m-0 text-white font-['Montserrat'] text-[20px] font-normal max-3xl:text-[16px]">
+          {currentSlide.description}
+        </p>
+      </div>
 
-                {/* Button: 161px x 54px, radius 160px, bg #DC2D26, Montserrat, 16px, lh 100%, ls 0% */}
-                <div ref={ctaRef} className="mt-7">
-                  <button
-                    type="button"
-                    onClick={onViewWorkClick}
-                    className="w-[161px] h-[54px] rounded-[160px] bg-[#DC2D26] text-[#FFFFFF] flex items-center justify-center cursor-pointer"
-                    style={{
-                      fontFamily: "'Montserrat', sans-serif",
-                      fontWeight: 500,
-                      fontSize: "16px",
-                      lineHeight: "100%",
-                      letterSpacing: "0%",
-                    }}
-                  >
-                    {buttonText}
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
+      {/* Slide Number */}
+      <div className="mt-[75px] flex justify-start">
+        <p className="m-0 text-white font-['Montserrat'] text-[14px] font-normal">
+          <span className="text-[24px] font-medium">
+            {activeSlide + 1} /
+          </span>
+          {slides.length}
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
 
-          {/* Bottom Line: Instrument Serif, 400, 25px, lh 46px, ls 0%, color #FFFFFF */}
+          {/* Bottom Line */}
           <p
             ref={bottomLineRef}
             className="relative z-10 font-instrument-serif font-normal text-[#FFFFFF] text-[20px] sm:text-[25px] leading-[34px] sm:leading-[46px] tracking-[0] text-center"

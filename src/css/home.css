@@ -1,0 +1,53 @@
+ /* global headings */
+ .global-heading h1,
+ .global-heading h2 {
+   line-height: 1.1;
+ }
+
+ .global-heading h1,
+ .global-heading h2 {
+   font-size: 106px;
+
+ }
+
+ .global-heading h3 {
+   font-size: 60px;
+ }
+
+ .global-heading h4 {
+   font-size: 86px;
+ }
+
+ .global-heading h5 {
+   font-size: 50px;
+ }
+
+ .global-heading .h5-40 {
+   font-size: 40px;
+ }
+
+ .global-heading h6 {
+   font-size: 26px;
+ }
+
+ @media(max-width:1599px) {
+
+   .global-heading h1 {
+     font-size: 65px;
+   }
+
+   .global-heading h2 {
+     font-size: 55px;
+   }
+
+   .global-heading h3 {
+     font-size: 48px;
+   }
+
+   .global-heading .h5-40 {
+     font-size: 30px;
+   }
+   .global-heading h6 {
+    font-size: 20px;
+}
+ }

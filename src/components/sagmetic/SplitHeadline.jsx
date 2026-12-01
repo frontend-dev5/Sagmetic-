@@ -117,7 +117,7 @@ export default function SplitHeadline({ agencyRef, splashDone = true }) {
           serifLineRef.current = node;
           if (agencyRef) agencyRef.current = node;
         }}
-        className="block font-instrument-serif italic mt-[-60px] font-normal text-[#DE2D26] text-[56px] leading-[54px] sm:text-[104px] sm:leading-[96px] lg:text-[92px] lg:leading-[84px] xl:text-[112px] xl:leading-[100px] 2xl:text-[166px] 2xl:leading-[148px] will-change-transform"
+        className="block font-instrument-serif italic mt-[-50px] font-normal text-[#DE2D26]  will-change-transform"
       >
         Forward
       </span>

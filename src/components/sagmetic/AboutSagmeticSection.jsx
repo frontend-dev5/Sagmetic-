@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
-
+import smallLogo from "../../assets/sagmetic-small-logo.png";
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
 const CAPABILITIES = [
@@ -32,7 +32,6 @@ function MetaMaskHoverButton({ children, onClick, variant = "primary" }) {
         letterSpacing: "0%",
       }}
     >
-      {/* Center-to-all-directions expanding fill */}
       <span
         aria-hidden="true"
         className={`pointer-events-none absolute inset-0 m-auto h-[260px] w-[260px] rounded-full scale-0 opacity-0 group-hover:scale-100 group-hover:opacity-100 transition-[transform,opacity] duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -40,11 +39,11 @@ function MetaMaskHoverButton({ children, onClick, variant = "primary" }) {
         }`}
       />
 
-      {/* Label: drops down on hover, drops in from top on both enter & leave */}
       <span className="relative z-10 block h-[18px] overflow-hidden leading-[18px]">
         <span className="block transition-transform duration-[400ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-[120%]">
           {children}
         </span>
+
         <span
           aria-hidden="true"
           className="block absolute inset-0 -translate-y-[120%] transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-y-0"
@@ -66,7 +65,6 @@ export default function AboutSagmeticSection({
   const eyebrowLineRef = useRef(null);
   const headingLine1Ref = useRef(null);
   const headingLine2Ref = useRef(null);
-  const paraRef = useRef(null);
   const archCardRef = useRef(null);
 
   useEffect(() => {
@@ -80,6 +78,7 @@ export default function AboutSagmeticSection({
       if (document.fonts?.ready) {
         await document.fonts.ready;
       }
+
       if (isCancelled) return;
 
       mm = gsap.matchMedia();
@@ -88,19 +87,15 @@ export default function AboutSagmeticSection({
         const splitH1 = SplitText.create(headingLine1Ref.current, {
           type: "chars",
         });
+
         const splitH2 = SplitText.create(headingLine2Ref.current, {
           type: "chars",
-        });
-        const splitPara = SplitText.create(paraRef.current, {
-          type: "lines",
-          mask: "lines",
         });
 
         const headingChars = [
           ...(splitH1.chars || []),
           ...(splitH2.chars || []),
         ];
-        const paraLines = splitPara.lines || [];
 
         const tracedPaths = [
           incomingTraceRef.current,
@@ -109,6 +104,7 @@ export default function AboutSagmeticSection({
 
         tracedPaths.forEach((path) => {
           const traceLen = path.getTotalLength();
+
           gsap.set(path, {
             strokeDasharray: traceLen,
             strokeDashoffset: traceLen,
@@ -127,11 +123,6 @@ export default function AboutSagmeticSection({
 
         gsap.set(headingChars, {
           y: isCompact ? 18 : 26,
-          autoAlpha: 0,
-        });
-
-        gsap.set(paraLines, {
-          yPercent: 105,
           autoAlpha: 0,
         });
 
@@ -196,28 +187,16 @@ export default function AboutSagmeticSection({
             ease: "power3.out",
           },
           0.1,
-        )
-          .to(
-            paraLines,
-            {
-              yPercent: 0,
-              autoAlpha: 1,
-              duration: isCompact ? 0.45 : 0.28,
-              stagger: isCompact ? 0.06 : 0.07,
-              ease: "power3.out",
-            },
-            0.22,
-          )
-          .to(
-            '[data-about-cta="true"]',
-            {
-              y: 0,
-              autoAlpha: 1,
-              duration: isCompact ? 0.4 : 0.22,
-              ease: "power2.out",
-            },
-            0.34,
-          );
+        ).to(
+          '[data-about-cta="true"]',
+          {
+            y: 0,
+            autoAlpha: 1,
+            duration: isCompact ? 0.4 : 0.22,
+            ease: "power2.out",
+          },
+          0.34,
+        );
 
         tl.to(
           archCardRef.current,
@@ -256,11 +235,10 @@ export default function AboutSagmeticSection({
         return () => {
           splitH1.revert();
           splitH2.revert();
-          splitPara.revert();
         };
       };
 
-      // Mobile & Laptop (< 1280px): triggers immediately on entry and finishes quickly without scroll lag
+      // Mobile & Laptop (< 1280px)
       mm.add("(max-width: 1279px)", () =>
         buildTimeline(
           {
@@ -272,7 +250,7 @@ export default function AboutSagmeticSection({
         ),
       );
 
-      // Large Desktop (>= 1280px): scrubbed reveal with tighter scroll end so text finishes while in view
+      // Large Desktop (>= 1280px)
       mm.add("(min-width: 1280px)", () =>
         buildTimeline(
           {
@@ -298,33 +276,34 @@ export default function AboutSagmeticSection({
     <section
       ref={sectionRef}
       id="about"
-      className="relative w-full overflow-hidden bg-white text-[#09090B] pt-24 lg:pt-32 pb-0"
+      className="relative w-full  bg-white text-[#09090B] pt-24 lg:pt-32 pb-10"
     >
-      {/* Incoming line from previous section into About section */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 1600 640"
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-0 w-full h-full z-0"
-      >
-        <path
-          d="M 800 0 L 800 44 L 140 44 L 140 96"
-          fill="none"
-          stroke="rgba(220,45,38,0.12)"
-          strokeWidth="1.5"
-        />
-        <path
-          ref={incomingTraceRef}
-          d="M 800 0 L 800 44 L 140 44 L 140 96"
-          fill="none"
-          stroke="#DC2D26"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-      </svg>
-
       {/* 1600px Page Container */}
-      <div className="container-fluid">
+      <div className="container">
+        {/* Incoming line from previous section into About section */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1600 640"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute inset-0 w-full h-full z-0"
+        >
+          <path
+            d="M 800 0 L 800 44 L 140 44 L 140 96"
+            fill="none"
+            stroke="rgba(220,45,38,0.12)"
+            strokeWidth="1.5"
+          />
+
+          <path
+            ref={incomingTraceRef}
+            d="M 800 0 L 800 44 L 140 44 L 140 96"
+            fill="none"
+            stroke="#DC2D26"
+            strokeWidth="2"
+            strokeLinecap="round"
+          />
+        </svg>
+
         <div className="relative z-10">
           {/* Top Eyebrow + Hairline */}
           <div className="flex items-center gap-6 mb-10 lg:mb-12">
@@ -335,13 +314,14 @@ export default function AboutSagmeticSection({
             >
               About Sagmetic Infotech
             </span>
+
             <div ref={eyebrowLineRef} className="h-px flex-1 bg-zinc-200/90" />
           </div>
 
-          {/* Main Content: Left Column + Right Arch Card */}
+          {/* Main Content */}
           <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-12 lg:gap-10">
             <div className="flex-1 min-w-0 max-w-[980px]">
-              <h3 className="overflow-visible font-futura-headline font-bold text-[#050505] text-[36px] leading-[1.12] sm:text-[48px] xl:text-[60px] xl:leading-[73px] tracking-[-0.02em]">
+              <h3 className="overflow-visible  font-['Futura_Now_Headline'] text-[#050505] tracking-[-0.02em]">
                 <span
                   ref={headingLine1Ref}
                   className="block xl:whitespace-nowrap"
@@ -354,6 +334,7 @@ export default function AboutSagmeticSection({
                     ✦
                   </span>
                 </span>
+
                 <span
                   ref={headingLine2Ref}
                   className="block xl:whitespace-nowrap"
@@ -365,30 +346,36 @@ export default function AboutSagmeticSection({
                 </span>
               </h3>
 
-              <p
-                ref={paraRef}
-                className="mt-6 max-w-[660px] text-[#3F3F46] text-[18px] leading-[28px] sm:text-[20px] sm:leading-[32px] tracking-[0]"
-                style={{
-                  fontFamily: "'Montserrat', sans-serif",
-                  fontWeight: 400,
-                }}
-              >
-                At Sagmetic, we believe great digital experiences are built
-                through the right combination of creativity, strategy, and
-                technology.
-                <br />
-                We are a digital solutions company focused on helping businesses
-                transform ideas into meaningful digital products. Our approach
-                goes beyond designing attractive interfaces. We focus on
-                creating solutions that are functional, user-friendly, scalable,
-                and aligned with real business objectives.
-                <br />
-                Whether you need a new website, a custom application, AI-powered
-                automation, or a stronger digital presence, we bring the
-                expertise and problem-solving mindset to make it happen.
-              </p>
-
+              {/* Paragraphs - No GSAP animation */}
               <div
+                className="max-w-[700px] text-[#3F3F46] text-[22px]  max-3xl:text-[16px] font-normal mt-6"
+                style={{ fontFamily: "'Montserrat', sans-serif" }}
+              >
+                <p>
+                  At Sagmetic, we believe great digital experiences are built
+                  through the right combination of creativity, strategy, and
+                  technology.
+                </p>
+
+                <p className="leading-[1.5] mt-6 mb-6">
+                  We are a digital solutions company focused on helping
+                  businesses transform ideas into meaningful digital products.
+                  Our approach goes beyond designing attractive interfaces. We
+                  focus on creating solutions that are functional,
+                  user-friendly, scalable, and aligned with real business
+                  objectives.
+                </p>
+
+                <p>
+                  Whether you need a new website, a custom application,
+                  AI-powered automation, or a stronger digital presence, we
+                  bring the expertise and problem-solving mindset to make it
+                  happen.
+                </p>
+              </div>
+
+              {/* buttons wrap */}
+              {/* <div
                 data-about-cta="true"
                 className="mt-9 flex flex-wrap items-center gap-4"
               >
@@ -402,24 +389,31 @@ export default function AboutSagmeticSection({
                 >
                   Explore AI Solutions
                 </MetaMaskHoverButton>
+              </div> */}
+              <div className="mt-14 flex gap-7">
+                <a href="" className="cta">
+                  Let’s Build Together
+                </a>
+                <a href="" className="cta cta-trans">
+                  Explore AI Solutions
+                </a>
               </div>
             </div>
 
             {/* Right Column: Arch Side Box */}
-            <div className="w-full lg:w-auto flex justify-center lg:justify-end shrink-0">
+            <div className="w-full lg:w-auto flex justify-center lg:justify-end shrink-0 relative max:3xl:mt-[150px]">
               <div
                 ref={archCardRef}
                 className="relative w-full max-w-[414px] lg:w-[414px] h-[381px] border border-[#DC2D26]/35 bg-[#DC2D26]/[0.02] rounded-tl-[230px] rounded-tr-[230px] rounded-bl-[10px] rounded-br-[10px] px-6 pt-20 pb-8 flex flex-col items-center justify-center text-center"
               >
-                <div className="-top-3 right-3 absolute w-14 h-14 flex items-center justify-center">
+                <div className="absolute top-[50px] right-[50px] -translate-y-1/2 w-14 h-14 flex items-center justify-center">
                   <img
-                    src="/images/logo.png"
+                    src={smallLogo}
                     alt=""
                     aria-hidden="true"
-                    className="max-h-11 w-auto object-contain"
+                    className=" min-w-[100px]"
                   />
                 </div>
-
                 <ul className="space-y-3 text-[#DC2D26] font-instrument-serif text-[26px] sm:text-[30px] leading-[1.2]">
                   {CAPABILITIES.map((item) => (
                     <li key={item} data-about-cap="true">
@@ -431,8 +425,8 @@ export default function AboutSagmeticSection({
             </div>
           </div>
 
-          {/* Flush Sideline Below Box: Touches bottom of box and runs all the way through bottom spacing */}
-          <div className="w-full h-[120px] lg:h-[160px] leading-none">
+          {/* Flush Sideline Below Box */}
+          {/* <div className="w-full h-[120px] lg:h-[160px] leading-none">
             <svg
               aria-hidden="true"
               viewBox="0 0 1600 160"
@@ -445,6 +439,7 @@ export default function AboutSagmeticSection({
                 stroke="rgba(220,45,38,0.12)"
                 strokeWidth="1.5"
               />
+
               <path
                 ref={sideLineRef}
                 d="M 1297 0 L 1297 56 L 1380 96 L 1380 160"
@@ -455,7 +450,7 @@ export default function AboutSagmeticSection({
                 strokeLinejoin="round"
               />
             </svg>
-          </div>
+          </div> */}
         </div>
       </div>
     </section>
