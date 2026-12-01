@@ -8,6 +8,8 @@ import Home from "./components/pages/Home";
 import Services from "./components/pages/Services";
 import About from "./components/pages/About";
 
+import MainLayout from "./components/MainLayout";
+
 gsap.registerPlugin(ScrollTrigger);
 
 function AppContent() {
@@ -16,20 +18,23 @@ function AppContent() {
   // Jump to top on route change without fighting Lenis
   useEffect(() => {
     const lenis = window.__lenis;
+
     if (lenis) {
       lenis.scrollTo(0, { immediate: true });
     } else {
       window.scrollTo(0, 0);
     }
+
     ScrollTrigger.refresh();
   }, [pathname]);
 
   return (
     <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="/services" element={<Services />} />
-      <Route path="/about" element={<About />} />
-
+      <Route element={<MainLayout />}>
+        <Route path="/" element={<Home />} />
+        <Route path="/services" element={<Services />} />
+        <Route path="/about" element={<About />} />
+      </Route>
     </Routes>
   );
 }

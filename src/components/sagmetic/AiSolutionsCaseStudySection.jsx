@@ -1,9 +1,271 @@
+
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
+import bgImage2 from "../../assets/bg-image2.svg";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
+
+// Animated WebGL Spiral Background
+function VortexBackground() {
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const gl = canvas.getContext("webgl", {
+      alpha: true,
+      antialias: false,
+    });
+
+    if (!gl) return;
+
+    const vertexShaderSource = `
+      attribute vec2 aPosition;
+      varying vec2 vUv;
+
+      void main() {
+        vUv = aPosition * 0.5 + 0.5;
+        gl_Position = vec4(aPosition, 0.0, 1.0);
+      }
+    `;
+
+    const fragmentShaderSource = `
+      precision highp float;
+
+      varying vec2 vUv;
+
+      uniform sampler2D uTexture;
+      uniform vec2 uResolution;
+      uniform vec2 uImageSize;
+      uniform float uTime;
+
+      void main() {
+        float screenAspect = uResolution.x / uResolution.y;
+        float imageAspect = uImageSize.x / uImageSize.y;
+
+        vec2 p = vUv - 0.5;
+        p.x *= screenAspect;
+
+        float radius = length(p);
+        float angle = atan(p.y, p.x);
+
+        float spiral = 2.8 * exp(-radius * 1.7);
+        float rotation = uTime * 0.12;
+
+        angle += spiral + rotation;
+
+        p = vec2(cos(angle), sin(angle)) * radius;
+
+        float zoom = 1.12 + sin(uTime * 0.45) * 0.035;
+        p *= zoom;
+
+        vec2 uv = p;
+        uv.x /= screenAspect;
+        uv += 0.5;
+
+        if (imageAspect > screenAspect) {
+          uv.x = (uv.x - 0.5) * (screenAspect / imageAspect) + 0.5;
+        } else {
+          uv.y = (uv.y - 0.5) * (imageAspect / screenAspect) + 0.5;
+        }
+
+        vec4 color = texture2D(uTexture, uv);
+
+        gl_FragColor = color;
+      }
+    `;
+
+    const createShader = (type, source) => {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+        console.error(gl.getShaderInfoLog(shader));
+        gl.deleteShader(shader);
+        return null;
+      }
+
+      return shader;
+    };
+
+    const vertexShader = createShader(
+      gl.VERTEX_SHADER,
+      vertexShaderSource
+    );
+
+    const fragmentShader = createShader(
+      gl.FRAGMENT_SHADER,
+      fragmentShaderSource
+    );
+
+    if (!vertexShader || !fragmentShader) return;
+
+    const program = gl.createProgram();
+
+    gl.attachShader(program, vertexShader);
+    gl.attachShader(program, fragmentShader);
+    gl.linkProgram(program);
+
+    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+      console.error(gl.getProgramInfoLog(program));
+      return;
+    }
+
+    gl.useProgram(program);
+
+    const vertices = new Float32Array([
+      -1, -1,
+       1, -1,
+      -1,  1,
+      -1,  1,
+       1, -1,
+       1,  1,
+    ]);
+
+    const buffer = gl.createBuffer();
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
+
+    const positionLocation = gl.getAttribLocation(
+      program,
+      "aPosition"
+    );
+
+    gl.enableVertexAttribArray(positionLocation);
+    gl.vertexAttribPointer(
+      positionLocation,
+      2,
+      gl.FLOAT,
+      false,
+      0,
+      0
+    );
+
+    const texture = gl.createTexture();
+
+    gl.bindTexture(gl.TEXTURE_2D, texture);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+
+    const image = new Image();
+    image.src = bgImage2;
+
+    let animationFrame;
+    let startTime = null;
+    let isDisposed = false;
+
+    const resolutionLocation = gl.getUniformLocation(
+      program,
+      "uResolution"
+    );
+
+    const imageSizeLocation = gl.getUniformLocation(
+      program,
+      "uImageSize"
+    );
+
+    const timeLocation = gl.getUniformLocation(program, "uTime");
+
+    const resize = () => {
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+
+      if (!width || !height) return;
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+
+      gl.viewport(0, 0, canvas.width, canvas.height);
+
+      gl.uniform2f(
+        resolutionLocation,
+        canvas.width,
+        canvas.height
+      );
+    };
+
+    const render = (timestamp) => {
+      if (isDisposed) return;
+
+      if (!startTime) startTime = timestamp;
+
+      const elapsed = (timestamp - startTime) / 1000;
+
+      gl.uniform1f(timeLocation, elapsed);
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+
+      animationFrame = requestAnimationFrame(render);
+    };
+
+    image.onload = () => {
+      if (isDisposed) return;
+
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+
+      gl.texImage2D(
+        gl.TEXTURE_2D,
+        0,
+        gl.RGBA,
+        gl.RGBA,
+        gl.UNSIGNED_BYTE,
+        image
+      );
+
+      gl.uniform1i(
+        gl.getUniformLocation(program, "uTexture"),
+        0
+      );
+
+      gl.uniform2f(
+        imageSizeLocation,
+        image.naturalWidth,
+        image.naturalHeight
+      );
+
+      resize();
+      animationFrame = requestAnimationFrame(render);
+    };
+
+    image.onerror = () => {
+      console.error("Failed to load vortex background image.");
+    };
+
+    const resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(canvas);
+
+    return () => {
+      isDisposed = true;
+
+      cancelAnimationFrame(animationFrame);
+      resizeObserver.disconnect();
+
+      gl.deleteTexture(texture);
+      gl.deleteBuffer(buffer);
+      gl.deleteProgram(program);
+      gl.deleteShader(vertexShader);
+      gl.deleteShader(fragmentShader);
+    };
+  }, []);
+
+  return (
+    <div className="absolute inset-0 z-0 pointer-events-none bg-[#050303]">
+      <canvas
+        ref={canvasRef}
+        className="w-full h-full block opacity-60"
+      />
+    </div>
+  );
+}
 
 const CASE_STUDIES = [
   {
@@ -37,19 +299,16 @@ export default function AiSolutionsCaseStudySection({
   onSelectCase,
 }) {
   const sectionRef = useRef(null);
-  const pinWrapRef = useRef(null);
-  const trackRef = useRef(null);
-  const incomingLineRef = useRef(null);
+
   const eyebrowRef = useRef(null);
-  const headingRef = useRef(null);
+  const line1Ref = useRef(null);
+  const line4Ref = useRef(null);
   const paraRef = useRef(null);
-  const progressBarRef = useRef(null);
 
   useEffect(() => {
     const root = sectionRef.current;
-    const pinEl = pinWrapRef.current;
-    const trackEl = trackRef.current;
-    if (!root || !pinEl || !trackEl) return;
+
+    if (!root) return;
 
     let isCancelled = false;
     let ctx;
@@ -58,27 +317,30 @@ export default function AiSolutionsCaseStudySection({
       if (document.fonts?.ready) {
         await document.fonts.ready;
       }
+
       if (isCancelled) return;
 
       ctx = gsap.context(() => {
-        const splitHeading = SplitText.create(headingRef.current, {
+        // Split heading lines separately
+        const split1 = SplitText.create(line1Ref.current, {
           type: "chars",
         });
+
+        const split4 = SplitText.create(line4Ref.current, {
+          type: "chars",
+        });
+
         const splitPara = SplitText.create(paraRef.current, {
           type: "lines",
           mask: "lines",
         });
 
-        const headingChars = splitHeading.chars || [];
-        const paraLines = splitPara.lines || [];
+        const headingChars = [
+          ...(split1.chars || []),
+          ...(split4.chars || []),
+        ];
 
-        if (incomingLineRef.current) {
-          const len = incomingLineRef.current.getTotalLength();
-          gsap.set(incomingLineRef.current, {
-            strokeDasharray: len,
-            strokeDashoffset: len,
-          });
-        }
+        const paraLines = splitPara.lines || [];
 
         gsap.set(eyebrowRef.current, {
           y: 16,
@@ -95,7 +357,7 @@ export default function AiSolutionsCaseStudySection({
           autoAlpha: 0,
         });
 
-        // Header & trace reveal as section enters
+        // Header Reveal
         const introTl = gsap.timeline({
           scrollTrigger: {
             trigger: root,
@@ -104,18 +366,6 @@ export default function AiSolutionsCaseStudySection({
             scrub: 0.65,
           },
         });
-
-        if (incomingLineRef.current) {
-          introTl.to(
-            incomingLineRef.current,
-            {
-              strokeDashoffset: 0,
-              duration: 0.35,
-              ease: "none",
-            },
-            0,
-          );
-        }
 
         introTl
           .to(
@@ -126,7 +376,7 @@ export default function AiSolutionsCaseStudySection({
               duration: 0.2,
               ease: "power2.out",
             },
-            0.08,
+            0.08
           )
           .to(
             headingChars,
@@ -134,10 +384,13 @@ export default function AiSolutionsCaseStudySection({
               y: 0,
               autoAlpha: 1,
               duration: 0.35,
-              stagger: { each: 0.012, from: "start" },
+              stagger: {
+                each: 0.012,
+                from: "start",
+              },
               ease: "power3.out",
             },
-            0.14,
+            0.14
           )
           .to(
             paraLines,
@@ -148,52 +401,17 @@ export default function AiSolutionsCaseStudySection({
               stagger: 0.07,
               ease: "power3.out",
             },
-            0.28,
+            0.28
           );
 
-        // GSAP Horizontal Scroll scrubbed with ScrollTrigger
-        const getHorizontalDistance = () => {
-          const parentWidth =
-            trackEl.parentElement?.clientWidth || trackEl.clientWidth;
-          return Math.max(0, trackEl.scrollWidth - parentWidth);
-        };
-
-        gsap.set(trackEl, { x: 0, autoAlpha: 1 });
-
-        const updateProgressBar = (progress) => {
-          if (!progressBarRef.current) return;
-          const pct = Math.min(100, Math.max(15, progress * 100));
-          progressBarRef.current.style.width = `${pct}%`;
-        };
-
-        updateProgressBar(0.35);
-
-        const horizontalDistance = getHorizontalDistance();
-        if (horizontalDistance > 0) {
-          gsap.to(trackEl, {
-            x: () => -getHorizontalDistance(),
-            ease: "none",
-            scrollTrigger: {
-              trigger: pinEl,
-              start: "top 12%",
-              end: () => `+=${getHorizontalDistance()}`,
-              pin: true,
-              scrub: 1,
-              invalidateOnRefresh: true,
-              onUpdate: (self) => {
-                updateProgressBar(0.35 + self.progress * 0.65);
-              },
-            },
-          });
-        } else {
-          updateProgressBar(1);
-        }
-
         return () => {
-          splitHeading.revert();
+          split1.revert();
+          split4.revert();
           splitPara.revert();
         };
       }, root);
+
+      ScrollTrigger.refresh();
     };
 
     init();
@@ -208,38 +426,16 @@ export default function AiSolutionsCaseStudySection({
     <section
       ref={sectionRef}
       id="case-study"
-      className="relative z-10 w-full overflow-x-clip bg-[#050303] text-[#FFFFFF] pt-36 pb-20 lg:pt-48 lg:pb-28"
+      className="relative isolate z-10 w-full overflow-hidden bg-[#050303] text-white pt-36 pb-20 lg:pt-48 lg:pb-28"
     >
-      {/* Subtle circuit line continuing down into the section */}
-      {/* <svg
-        aria-hidden="true"
-        viewBox="0 0 1600 900"
-        preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-0 w-full h-full z-0"
-      >
-        <path
-          d="M 1120 0 L 1120 260 L 1120 420"
-          fill="none"
-          stroke="#DC2D26"
-          strokeOpacity="0.16"
-          strokeWidth="1.5"
-        />
-        <path
-          ref={incomingLineRef}
-          d="M 1120 0 L 1120 260 L 1120 420"
-          fill="none"
-          stroke="#DC2D26"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
-      </svg> */}
+      {/* Animated Spiral Background */}
+      <VortexBackground />
 
-      <div className="container-fluid">
-        <div
-          ref={pinWrapRef}
-          className="relative z-10 max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-16"
-        >
-          {/* Centered Header Block */}
+      {/* Section Content */}
+      <div className="container-fluid relative z-10">
+        <div className="relative z-10 max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-16">
+
+          {/* Header */}
           <div className="max-w-[920px] mx-auto text-center">
             <p
               ref={eyebrowRef}
@@ -252,82 +448,76 @@ export default function AiSolutionsCaseStudySection({
                 letterSpacing: "0%",
               }}
             >
-              Case Study
+              What We Do
             </p>
 
-            <h3
-              ref={headingRef}
-              className="mt-4 overflow-visible font-futura-headline font-bold text-[#FFFFFF] text-[38px] leading-[46px] sm:text-[52px] sm:leading-[62px] lg:text-[60px] lg:leading-[73px] tracking-[-0.02em]"
-            >
-              Our AI-Powered Solutions
+            <h3 className="mt-4 overflow-visible font-futura-headline font-bold text-white text-[38px] leading-[46px] sm:text-[52px] sm:leading-[62px] lg:text-[60px] lg:leading-[73px] tracking-[-0.02em]">
+              <span
+                ref={line1Ref}
+                className="block"
+              >
+                Intelligent Digital Solutions for
+              </span>
+
+              <span
+                ref={line4Ref}
+                className="block font-instrument-serif mt-[-20px] italic font-normal text-[#DC2D26]"
+              >
+             Modern Businesses
+              </span>
             </h3>
 
             <p
               ref={paraRef}
-              className="mt-4 max-w-[660px] mx-auto text-[#D4D4D8] text-[18px] leading-[28px] sm:text-[22px] sm:leading-[32px] tracking-[0]"
+              className="mt-4 max-w-[660px] mx-auto text-[#D4D4D8] text-[22px] max-3xl:text-[16px]  max-3xl:mt-4"
               style={{
                 fontFamily: "'Montserrat', sans-serif",
                 fontWeight: 400,
               }}
             >
-              From creative design to intelligent automation, we help businesses
-              leverage AI to grow, optimize and innovate.
+          We help businesses make the most of modern technology through creative digital development, AI integration, and intelligent automation. Our solutions are designed to simplify complex processes, improve productivity, and create better digital experiences.
             </p>
           </div>
 
-          {/* Viewport Clip for GSAP Horizontal Scroll */}
-          <div className="mt-14 overflow-hidden">
-            <div
-              ref={trackRef}
-              className="flex w-max items-stretch gap-5 will-change-transform"
-            >
-              {items.map((item) => (
-                <article
-                  key={item.id}
-                  onClick={() => onSelectCase?.(item)}
-                  className="group relative w-[330px] sm:w-[410px] lg:w-[460px] h-[470px] shrink-0 rounded-[16px] border border-white/10 hover:border-[#DC2D26]/70 bg-[#0d0909] p-4 flex flex-col justify-between transition-colors duration-300 cursor-pointer"
-                >
-                  {/* Top Media Box */}
-                  <div className="relative h-[280px] w-full rounded-[12px] overflow-hidden bg-zinc-900 shrink-0">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      draggable={false}
-                      className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
-                    />
-                  </div>
+          {/* Cards - Normal Layout */}
+          <div className="mt-14 grid grid-cols-1  lg:grid-cols-4 gap-5">
+            {items.map((item) => (
+              <article
+                key={item.id}
+                onClick={() => onSelectCase?.(item)}
+                className="group relative rounded-[16px] border border-white/10 hover:border-[#DC2D26]/70 bg-[#0d0909]/90 p-4 flex flex-col cursor-pointer transition-colors duration-300"
+              >
+                <div className="relative h-[220px] sm:h-[240px] w-full rounded-[12px] overflow-hidden bg-zinc-900 shrink-0">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    draggable={false}
+                    className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
+                </div>
 
-                  {/* Bottom Text Content */}
-                  <div className="pt-4 pb-2 px-1 flex-1 flex flex-col justify-start text-left">
-                    <h6
-                      className="font-futura-headline font-bold text-[#FFFFFF] text-[22px] sm:text-[26px] tracking-[0]"
-                      style={{ lineHeight: "100%" }}
-                    >
-                      {item.title}
-                    </h6>
-                    <p
-                      className="mt-3 text-[#A1A1AA] text-[17px] leading-[26px] sm:text-[20px] sm:leading-[30px] tracking-[0]"
-                      style={{
-                        fontFamily: "'Montserrat', sans-serif",
-                        fontWeight: 400,
-                      }}
-                    >
-                      {item.description}
-                    </p>
-                  </div>
-                </article>
-              ))}
-            </div>
+                <div className="pt-5 pb-2 px-1 flex-1 text-left">
+                  <h6
+                    className="font-futura-headline font-bold text-white "
+                    style={{ lineHeight: "100%" }}
+                  >
+                    {item.title}
+                  </h6>
+
+                  <p
+                    className="mt-3 text-[#A1A1AA] text-[17px] max-3xl:text-[15px]"
+                    style={{
+                      fontFamily: "'Montserrat', sans-serif",
+                      fontWeight: 400,
+                    }}
+                  >
+                    {item.description}
+                  </p>
+                </div>
+              </article>
+            ))}
           </div>
 
-          {/* Bottom Progress Indicator Bar */}
-          <div className="mt-8 max-w-[780px] mx-auto h-[3px] w-full rounded-full bg-white/15 overflow-hidden">
-            <div
-              ref={progressBarRef}
-              className="h-full bg-[#DC2D26] rounded-full transition-[width] duration-75"
-              style={{ width: "35%" }}
-            />
-          </div>
         </div>
       </div>
     </section>
