@@ -9,6 +9,10 @@
    font-size: 80px;
  }
 
+ .global-heading .h1-126 {
+   font-size: 126px;
+ }
+
  .global-heading h3 {
    font-size: 60px;
  }
@@ -70,7 +74,17 @@
    }
  }
 
+
+
  @media(max-width:1199px) {
+   .global-heading .h1-126 {
+     font-size: 100px;
+   }
+
+   .global-heading .h1-126 {
+     font-size: 100px;
+   }
+
    .global-heading h1 {
      font-size: 55px;
    }
@@ -106,6 +120,9 @@
  }
 
  @media(max-width:991px) {
+   .global-heading .h1-126{
+  font-size: 75px;
+ }
    .global-heading h1 {
      font-size: 47px;
    }
@@ -138,6 +155,9 @@
  }
 
  @media(max-width:767px) {
+   .global-heading .h1-126{
+  font-size: 55px;
+ }
    .global-heading h1 {
      font-size: 40px;
    }
@@ -170,6 +190,9 @@
  }
 
  @media(max-width:575px) {
+   .global-heading .h1-126{
+  font-size: 40px;
+ }
    .global-heading h1 {
      font-size: 31px;
    }

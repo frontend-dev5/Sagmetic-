@@ -40,7 +40,7 @@ function MarketingAgency() {
         <>
             <section className="max-md:py-50px] max-lg:py-[70px] max-xl:py-[100px] py-[150px] px-[15px] md:px-[30px] lg:px-[50px] h-full w-full bg-[url('/images/noise-bg.png')] bg-cover bg-center bg-no-repeat">
                 <div className=" mx-auto max-w-[1920px]">
-                    <div className='mb-14'>
+                    <div className='mb-14 flex justify-center'>
                         <img src="/images/mark-agy-img.png" alt="" />
                     </div>
                     <div ref={buttonRef} 

@@ -12,6 +12,7 @@ import AboutServices from "../Aboutpage/AboutServices.jsx";
 function About() {
   return (
     <>
+     <div className="global-heading">
       <AboutBanner />
       <WhoWeAre />
       <MobSolution />
@@ -19,7 +20,9 @@ function About() {
       <Testimonial />
       <MarketingAgency />
       <OurApproach />
+      </div>
       <AboutServices />
+      
     </>
   );
 }
