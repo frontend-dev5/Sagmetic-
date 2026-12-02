@@ -10,30 +10,40 @@ const SERVICES = [
     id: "website-design",
     index: "01",
     label: "WEBSITE DESIGN",
+    description:
+      "Create a strong first impression with professionally designed websites that combine visual appeal, intuitive navigation, and user-focused experiences. Our website design approach focuses on brand identity, usability, responsive layouts, and conversion-focused design to help turn visitors into customers.",
     emblem: "/images/w.png",
   },
   {
     id: "website-development",
     index: "02",
     label: "WEBSITE DEVELOPMENT",
+    description:
+      "Build fast, scalable, and maintainable web platforms tailored to your business goals. We combine clean architecture, modern frameworks, and performance optimization to deliver reliable digital products that grow effortlessly with your audience.",
     emblem: "/images/w.png",
   },
   {
     id: "app-development",
     index: "03",
     label: "APP DEVELOPMENT",
+    description:
+      "Launch intuitive mobile and cross-platform applications engineered for speed, security, and everyday usability. From concept to deployment, we craft seamless experiences that keep your customers engaged across every device.",
     emblem: "/images/w.png",
   },
   {
     id: "ai-solutions-integration",
     index: "04",
     label: "AI SOLUTIONS & INTEGRATION",
+    description:
+      "Unlock smarter workflows by embedding custom AI assistants, automation pipelines, and intelligent analytics directly into your existing tools. We help teams reduce manual work and make faster, data-backed decisions.",
     emblem: "/images/w.png",
   },
   {
     id: "search-engine-optimization",
     index: "05",
     label: "SEARCH ENGINE OPTIMIZATION",
+    description:
+      "Strengthen your organic reach with technical SEO, structured content strategy, and continuous search performance tuning. We focus on sustainable rankings that attract qualified traffic and measurable conversions.",
     emblem: "/images/w.png",
   },
 ];
@@ -63,7 +73,12 @@ export default function WhatWeDoSection({
   const activeBgRef = useRef(null);
   const emblemRef = useRef(null);
   const emblemQuickRef = useRef(null);
+  const barQuickRef = useRef(null);
+  const emblemTopQuickRef = useRef(null);
+  const techGridRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [expandedIndex, setExpandedIndex] = useState(null);
+  const activeIndexRef = useRef(0);
 
   const getLabelOnlyChars = (targetText) => {
     const cleanUpper = String(targetText || "").toUpperCase();
@@ -94,35 +109,60 @@ export default function WhatWeDoSection({
     });
   };
 
-  const moveHighlightToRow = (index, instant = false) => {
+  const moveHighlightToRow = (index, instant = false, animateEmblem = false) => {
     const listEl = listWrapRef.current;
     const rowEl = rowRefs.current[index];
     const barEl = activeBgRef.current;
+    const emblemEl = emblemRef.current;
     if (!listEl || !rowEl || !barEl) return;
 
     const listRect = listEl.getBoundingClientRect();
     const rowRect = rowEl.getBoundingClientRect();
     const topOffset = rowRect.top - listRect.top;
+    const isDesktop = window.innerWidth >= 767;
+    const emblemHeight = emblemEl?.offsetHeight || (isDesktop ? 190 : 80);
+    const emblemTop = isDesktop
+      ? topOffset + rowRect.height - emblemHeight * 0.62
+      : topOffset + 14;
 
     if (instant) {
       gsap.set(barEl, {
         y: topOffset,
         height: rowRect.height,
       });
+      if (emblemEl) {
+        gsap.set(emblemEl, { top: emblemTop });
+      }
       return;
     }
 
-    gsap.to(barEl, {
-      y: topOffset,
-      height: rowRect.height,
-      duration: 0.42,
-      ease: "power3.out",
-      overwrite: "auto",
-    });
+    if (barQuickRef.current) {
+      barQuickRef.current.y(topOffset);
+      barQuickRef.current.height(rowRect.height);
+    } else {
+      gsap.to(barEl, {
+        y: topOffset,
+        height: rowRect.height,
+        duration: 0.42,
+        ease: "power3.out",
+        overwrite: "auto",
+      });
+    }
 
-    if (emblemRef.current) {
+    if (emblemTopQuickRef.current) {
+      emblemTopQuickRef.current(emblemTop);
+    } else if (emblemEl) {
+      gsap.to(emblemEl, {
+        top: emblemTop,
+        duration: 0.42,
+        ease: "power3.out",
+        overwrite: "auto",
+      });
+    }
+
+    if (animateEmblem && emblemEl) {
       gsap.fromTo(
-        emblemRef.current,
+        emblemEl,
         { scale: 0.9, rotate: -5 },
         {
           scale: 1,
@@ -136,7 +176,8 @@ export default function WhatWeDoSection({
   };
 
   useEffect(() => {
-    moveHighlightToRow(activeIndex, false);
+    activeIndexRef.current = activeIndex;
+    moveHighlightToRow(activeIndex, false, true);
   }, [activeIndex]);
 
   useEffect(() => {
@@ -144,13 +185,29 @@ export default function WhatWeDoSection({
     if (!root) return;
 
     const ctx = gsap.context(() => {
-      moveHighlightToRow(0, true);
+      if (activeBgRef.current) {
+        barQuickRef.current = {
+          y: gsap.quickTo(activeBgRef.current, "y", {
+            duration: 0.32,
+            ease: "power3.out",
+          }),
+          height: gsap.quickTo(activeBgRef.current, "height", {
+            duration: 0.32,
+            ease: "power3.out",
+          }),
+        };
+      }
 
       if (emblemRef.current) {
         gsap.set(emblemRef.current, {
           transformPerspective: 800,
           rotateX: 0,
           rotateY: 0,
+        });
+
+        emblemTopQuickRef.current = gsap.quickTo(emblemRef.current, "top", {
+          duration: 0.36,
+          ease: "power3.out",
         });
 
         emblemQuickRef.current = {
@@ -164,6 +221,8 @@ export default function WhatWeDoSection({
           }),
         };
       }
+
+      moveHighlightToRow(0, true);
 
       gsap.from('[data-tech-item="true"]', {
         y: 22,
@@ -179,10 +238,19 @@ export default function WhatWeDoSection({
       });
     }, root);
 
-    const handleResize = () => moveHighlightToRow(activeIndex, true);
+    const resizeObserver = new ResizeObserver(() => {
+      moveHighlightToRow(activeIndexRef.current, false);
+    });
+
+    rowRefs.current.forEach((rowEl) => {
+      if (rowEl) resizeObserver.observe(rowEl);
+    });
+
+    const handleResize = () => moveHighlightToRow(activeIndexRef.current, true);
     window.addEventListener("resize", handleResize);
 
     return () => {
+      resizeObserver.disconnect();
       window.removeEventListener("resize", handleResize);
       ctx.revert();
     };
@@ -190,7 +258,17 @@ export default function WhatWeDoSection({
 
   const handleRowHover = (idx, service) => {
     setActiveIndex(idx);
+    if (window.matchMedia("(hover: hover)").matches) {
+      setExpandedIndex(null);
+    }
     scrambleServiceLabel(idx, service.label);
+  };
+
+  const handleRowClick = (idx, service) => {
+    setActiveIndex(idx);
+    setExpandedIndex((prev) => (prev === idx ? null : idx));
+    scrambleServiceLabel(idx, service.label);
+    onSelectService?.(service);
   };
 
   const handleListMouseMove = (e) => {
@@ -216,6 +294,10 @@ export default function WhatWeDoSection({
   };
 
   const handleListMouseLeave = () => {
+    if (window.matchMedia("(hover: hover)").matches) {
+      setExpandedIndex(null);
+    }
+
     const q = emblemQuickRef.current;
     const emblemEl = emblemRef.current;
     if (!q || !emblemEl) return;
@@ -231,18 +313,28 @@ export default function WhatWeDoSection({
       overwrite: "auto",
     });
   };
+
+  const handleTechGridMouseMove = (e) => {
+    const gridEl = techGridRef.current;
+    if (!gridEl) return;
+
+    const rect = gridEl.getBoundingClientRect();
+    gridEl.style.setProperty("--tech-x", `${e.clientX - rect.left}px`);
+    gridEl.style.setProperty("--tech-y", `${e.clientY - rect.top}px`);
+  };
+
   const currentService = services[activeIndex] || services[0];
 
   return (
     <section
       ref={sectionRef}
       id="what-we-do"
-      className="relative z-10 w-full bg-[#FFFFFF] text-[#000000] pt-28 pb-24  overflow-x-clip"
+      className="relativew-full bg-[#FFFFFF] text-[#000000] pt-28 max-lg:pt-20 overflow-x-clip"
     >
-      <div className="container-fluid ">
-        
+      <div className="container-fluid">
+
         {/* Section Heading: What We Do. */}
-        <h6 className="font-['Montserrat',sans-serif] font-bold text-[26px] text-black mb-8 lg:mb-10">
+        <h6 className="font-['Montserrat',sans-serif] font-bold text-[26px] max-3xl:text-[22px] max-lg:text-[20px] max-md:text-[18px] text-black mb-10 max-3xl:mb-8">
           Everything You Need to Build, Grow & Innovate.
         </h6>
 
@@ -265,15 +357,14 @@ export default function WhatWeDoSection({
             ref={emblemRef}
             aria-hidden="true"
             style={{
-              top: `${activeIndex * 169 - 22}px`,
               perspective: "800px",
             }}
-            className="pointer-events-none hidden md:flex items-center justify-center absolute right-[8%] lg:right-[14%] w-[210px] h-[210px] z-20 transition-[top] duration-300 ease-out will-change-transform"
+            className="pointer-events-none flex items-center justify-center absolute left-[24%] w-[210px] h-[210px] max-3xl:w-[190px] max-3xl:h-[190px] max-2xl:left-[22%] max-2xl:w-[165px] max-2xl:h-[165px] max-lg:left-auto max-lg:right-6 max-lg:w-[84px] max-lg:h-[84px] max-md:right-4 max-md:w-[68px] max-md:h-[68px] z-20 will-change-transform"
           >
             <img
               src={currentService?.emblem || "/images/w.png"}
               alt=""
-              className="w-full h-full object-contain drop-shadow-[0_22px_28px_rgba(0,0,0,0.28)]"
+              className="w-full h-full object-contain drop-shadow-[0_22px_28px_rgba(0,0,0,0.28)] max-3xl:w-[150px]"
             />
           </div>
 
@@ -281,6 +372,9 @@ export default function WhatWeDoSection({
           <div className="relative z-10 divide-y divide-zinc-200/80 border-b border-zinc-200/80">
             {services.map((service, idx) => {
               const isActive = idx === activeIndex;
+              const isExpanded = idx === expandedIndex;
+              const descriptionText = service.description ?? service.para;
+
               return (
                 <button
                   key={service.id}
@@ -288,52 +382,68 @@ export default function WhatWeDoSection({
                     rowRefs.current[idx] = el;
                   }}
                   type="button"
+                  aria-expanded={descriptionText ? isExpanded : undefined}
                   onMouseEnter={() => handleRowHover(idx, service)}
                   onFocus={() => handleRowHover(idx, service)}
-                  onClick={() => {
-                    handleRowHover(idx, service);
-                    onSelectService?.(service);
-                  }}
-                  className="w-full min-h-[120px] lg:h-[169px] px-4 sm:px-8 lg:px-12 flex items-center gap-5 sm:gap-10 lg:gap-14 text-left cursor-pointer"
+                  onClick={() => handleRowClick(idx, service)}
+                  className="group w-full min-h-[169px] px-12 py-11 max-2xl:px-8 max-lg:min-h-[116px] max-lg:px-6 max-lg:py-6 max-lg:flex-col max-lg:gap-2.5 max-md:px-4 flex flex-row items-start justify-between gap-8 text-left cursor-pointer"
                 >
-                  <span
-                    className={`shrink-0 transition-colors duration-300 ${
-                      isActive ? "text-[#FFFFFF]" : "text-[#111111]"
-                    }`}
-                    style={{
-                      fontFamily: "'Montserrat', sans-serif",
-                      fontWeight: 600,
-                      fontSize: "26px",
-                      lineHeight: "28px",
-                      letterSpacing: "0%",
-                    }}
-                  >
-                    {service.index}
-                  </span>
+                  <div className="w-full flex flex-row items-center gap-12 max-2xl:gap-8 max-lg:flex-col max-lg:items-start max-lg:gap-2 max-lg:pr-24 max-md:pr-20 min-w-0 flex-1">
+                    <span
+                      className={`shrink-0 text-[26px] max-3xl:text-[23px] max-2xl:text-[22px] max-lg:text-[20px] max-md:text-[18px] leading-[1.1] transition-colors duration-300 ${isActive ? "text-[#FFFFFF]" : "text-[#111111]"
+                        }`}
+                      style={{
+                        fontFamily: "'Montserrat', sans-serif",
+                        fontWeight: 600,
+                        letterSpacing: "0%",
+                      }}
+                    >
+                      {service.index}
+                    </span>
 
-                  <span
-                    ref={(el) => {
-                      labelRefs.current[idx] = el;
-                    }}
-                    className={`font-futura-headline font-black uppercase text-[32px] sm:text-[56px] xl:text-[86px] transition-colors duration-300 ${
-                      isActive ? "text-[#FFFFFF]" : "text-[#D4D4D8]"
-                    }`}
-                    style={{
-                      lineHeight: "100%",
-                      letterSpacing: "0%",
-                    }}
-                  >
-                    {service.label}
-                  </span>
+                    <span
+                      ref={(el) => {
+                        labelRefs.current[idx] = el;
+                      }}
+                      className={` font-futura-headline font-black uppercase text-[60px] max-3xl:text-[40px] max-2xl:text-[50px] max-xl:text-[42px] max-lg:text-[36px] max-md:text-[20px] transition-colors duration-300  leading-[1.4] ${isActive ? "text-[#FFFFFF]" : "text-[#D4D4D8]"
+                        }`}
+                      style={{
+                        lineHeight: "1.2",
+                        letterSpacing: "0%",
+                      }}
+                    >
+                      {service.label}
+                    </span>
+                  </div>
+
+                  {descriptionText && (
+                    <div
+                      className={`w-[45%] max-3xl:w-[46%] max-lg:w-full shrink-0 grid pointer-events-none transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:grid-rows-[1fr] group-hover:opacity-100 group-focus-visible:grid-rows-[1fr] group-focus-visible:opacity-100 group-hover:translate-y-0 group-focus-visible:translate-y-0 ${isExpanded
+                          ? "grid-rows-[1fr] opacity-100 translate-y-0"
+                          : "grid-rows-[0fr] opacity-0 translate-y-2 max-lg:translate-y-0"
+                        }`}
+                    >
+                      <div className="overflow-hidden">
+                        <p
+                          className="m-0 pt-0 max-lg:pt-2 text-white/95 text-[24px] max-3xl:text-[16px] max-2xl:text-[18px] max-xl:text-[16px] max-lg:text-[15px] max-md:text-[14px] leading-[1.4] max-lg:leading-[1.45] font-normal"
+                          style={{
+                            fontFamily: "'Montserrat', sans-serif",
+                          }}
+                        >
+                          {descriptionText}
+                        </p>
+                      </div>
+                    </div>
+                  )}
                 </button>
               );
             })}
           </div>
 
           {/* Trailing "AND MORE" Row */}
-          <div className="relative z-10 min-h-[110px] lg:h-[156px] px-4 sm:px-8 lg:px-12 flex items-center">
+          <div className="relative z-10 min-h-[156px] px-12 max-2xl:px-8 max-lg:min-h-[100px] max-lg:px-6 max-md:px-4 flex items-center">
             <span
-              className="font-futura-headline font-black uppercase text-[#D4D4D8] text-[32px] sm:text-[56px] xl:text-[86px] sm:ml-[58px] lg:ml-[82px]"
+              className="font-futura-headline font-black uppercase text-[#D4D4D8] text-[74px] max-3xl:text-[45px] max-2xl:text-[50px] max-xl:text-[42px] max-lg:text-[36px] max-md:text-[28px] ml-[82px] max-2xl:ml-[64px] max-lg:ml-0"
               style={{
                 lineHeight: "100%",
                 letterSpacing: "0%",
@@ -346,24 +456,41 @@ export default function WhatWeDoSection({
 
         {/* 5x2 Technology Grid */}
         <div
+          ref={techGridRef}
           data-tech-grid="true"
-          className="mt-16 lg:mt-20 max-w-[1120px] mx-auto grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 border border-zinc-200/80 rounded-[12px] overflow-hidden bg-[#FFFFFF]"
+          onMouseMove={handleTechGridMouseMove}
+          className="group/techgrid relative mt-20 max-lg:mt-16 max-w-[1120px] mx-auto grid grid-cols-5 max-lg:grid-cols-2 gap-[1.5px] p-[1.5px] rounded-[12px] overflow-hidden bg-zinc-200/80"
         >
+          {/* Cursor-following radial glow shining through the grid gaps */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0 opacity-0 group-hover/techgrid:opacity-100 transition-opacity duration-300"
+            style={{
+              background:
+                "radial-gradient(280px circle at var(--tech-x, -999px) var(--tech-y, -999px), rgba(220, 45, 38, 0.9), rgba(220, 45, 38, 0.28) 45%, transparent 75%)",
+            }}
+          />
+
           {techItems.map((tech) => (
             <div
               key={tech.name}
               data-tech-item="true"
-              className="h-[112px] sm:h-[126px] border-b border-r border-zinc-200/80 flex items-center justify-center px-4 hover:bg-zinc-50/80 transition-colors"
+              className="group/box relative z-10 h-[126px] max-lg:h-[112px] flex items-center justify-center px-4 overflow-hidden bg-[linear-gradient(145deg,#ffffff_0%,#fffafa_55%,#fff0ef_100%)]"
             >
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 opacity-0 group-hover/box:opacity-100 transition-opacity duration-300 bg-[radial-gradient(circle_at_50%_0%,rgba(220,45,38,0.08),transparent_72%)]"
+              />
+
               {tech.logo ? (
                 <img
                   src={tech.logo}
                   alt={tech.name}
-                  className="max-h-8 sm:max-h-9 w-auto object-contain opacity-85 hover:opacity-100 transition-opacity"
+                  className="relative z-10 max-h-9 max-lg:max-h-8 w-auto object-contain opacity-85 group-hover/box:opacity-100 transition-opacity duration-300"
                 />
               ) : (
                 <span
-                  className="text-[16px] font-semibold text-[#27272A]"
+                  className="relative z-10 text-[16px] font-semibold text-[#27272A]"
                   style={{ fontFamily: "'Montserrat', sans-serif" }}
                 >
                   {tech.name}

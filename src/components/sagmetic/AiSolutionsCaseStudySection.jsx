@@ -1,11 +1,22 @@
 
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { SplitText } from "gsap/SplitText";
+import { useEffect, useMemo, useRef } from "react";
+import SliderImport from "react-slick";
+
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+
 import bgImage2 from "../../assets/bg-image2.svg";
 
-gsap.registerPlugin(ScrollTrigger, SplitText);
+import modern1 from "../../assets/modern1.png";
+import modern2 from "../../assets/modern2.png";
+import modern3 from "../../assets/modern3.png";
+import modern4 from "../../assets/modern4.png";
+
+// Handle module export
+const Slider =
+  typeof SliderImport === "function"
+    ? SliderImport
+    : SliderImport.default;
 
 // Animated WebGL Spiral Background
 function VortexBackground() {
@@ -118,12 +129,8 @@ function VortexBackground() {
     gl.useProgram(program);
 
     const vertices = new Float32Array([
-      -1, -1,
-       1, -1,
-      -1,  1,
-      -1,  1,
-       1, -1,
-       1,  1,
+      -1, -1, 1, -1, -1, 1,
+      -1, 1, 1, -1, 1, 1,
     ]);
 
     const buffer = gl.createBuffer();
@@ -171,7 +178,10 @@ function VortexBackground() {
       "uImageSize"
     );
 
-    const timeLocation = gl.getUniformLocation(program, "uTime");
+    const timeLocation = gl.getUniformLocation(
+      program,
+      "uTime"
+    );
 
     const resize = () => {
       const width = canvas.clientWidth;
@@ -267,30 +277,31 @@ function VortexBackground() {
   );
 }
 
+// Case Studies
 const CASE_STUDIES = [
   {
     id: "ai-product-development",
     title: "AI Product Development",
     description: "Build next-gen products with AI at the core.",
-    image: "/images/aiproductdevelopment.png",
+    image: modern1,
   },
   {
     id: "generative-ai-solutions",
     title: "Generative AI Solutions",
     description: "Content, images, and media generation for your brand.",
-    image: "/images/generativeai.png",
+    image: modern2,
   },
   {
     id: "ai-automation",
     title: "AI Automation",
     description: "Automate operations, support and business workflows.",
-    image: "/images/aiautomation.png",
+    image: modern3,
   },
   {
     id: "ai-chatbots-agents",
     title: "AI Chatbots & Assistants",
     description: "Smart, domain-trained chatbots for your business.",
-    image: "/images/aichatbots.png",
+    image: modern4,
   },
 ];
 
@@ -299,128 +310,71 @@ export default function AiSolutionsCaseStudySection({
   onSelectCase,
 }) {
   const sectionRef = useRef(null);
+  const pointerDownRef = useRef({ x: 0, y: 0 });
 
-  const eyebrowRef = useRef(null);
-  const line1Ref = useRef(null);
-  const line4Ref = useRef(null);
-  const paraRef = useRef(null);
+  // Ensure enough slides for seamless infinite cloning across all breakpoints
+  const sliderItems = useMemo(() => {
+    if (!items.length) return [];
+    const minSlides = 8;
+    const repeats = Math.ceil(minSlides / items.length);
 
-  useEffect(() => {
-    const root = sectionRef.current;
-
-    if (!root) return;
-
-    let isCancelled = false;
-    let ctx;
-
-    const init = async () => {
-      if (document.fonts?.ready) {
-        await document.fonts.ready;
-      }
-
-      if (isCancelled) return;
-
-      ctx = gsap.context(() => {
-        // Split heading lines separately
-        const split1 = SplitText.create(line1Ref.current, {
-          type: "chars",
-        });
-
-        const split4 = SplitText.create(line4Ref.current, {
-          type: "chars",
-        });
-
-        const splitPara = SplitText.create(paraRef.current, {
-          type: "lines",
-          mask: "lines",
-        });
-
-        const headingChars = [
-          ...(split1.chars || []),
-          ...(split4.chars || []),
-        ];
-
-        const paraLines = splitPara.lines || [];
-
-        gsap.set(eyebrowRef.current, {
-          y: 16,
-          autoAlpha: 0,
-        });
-
-        gsap.set(headingChars, {
-          y: 26,
-          autoAlpha: 0,
-        });
-
-        gsap.set(paraLines, {
-          yPercent: 105,
-          autoAlpha: 0,
-        });
-
-        // Header Reveal
-        const introTl = gsap.timeline({
-          scrollTrigger: {
-            trigger: root,
-            start: "top 78%",
-            end: "top 30%",
-            scrub: 0.65,
-          },
-        });
-
-        introTl
-          .to(
-            eyebrowRef.current,
-            {
-              y: 0,
-              autoAlpha: 1,
-              duration: 0.2,
-              ease: "power2.out",
-            },
-            0.08
-          )
-          .to(
-            headingChars,
-            {
-              y: 0,
-              autoAlpha: 1,
-              duration: 0.35,
-              stagger: {
-                each: 0.012,
-                from: "start",
-              },
-              ease: "power3.out",
-            },
-            0.14
-          )
-          .to(
-            paraLines,
-            {
-              yPercent: 0,
-              autoAlpha: 1,
-              duration: 0.3,
-              stagger: 0.07,
-              ease: "power3.out",
-            },
-            0.28
-          );
-
-        return () => {
-          split1.revert();
-          split4.revert();
-          splitPara.revert();
-        };
-      }, root);
-
-      ScrollTrigger.refresh();
-    };
-
-    init();
-
-    return () => {
-      isCancelled = true;
-      ctx?.revert();
-    };
+    return Array.from({ length: repeats }, (_, repeatIndex) =>
+      items.map((item, itemIndex) => ({
+        ...item,
+        _slideKey: `${item.id ?? itemIndex}-${repeatIndex}`,
+      }))
+    ).flat();
   }, [items]);
+
+  const sliderSettings = {
+    dots: false,
+    arrows: false,
+    infinite: true,
+    slidesToShow: 4,
+    slidesToScroll: 1,
+    autoplay: true,
+    speed: 6500,
+    autoplaySpeed: 0,
+    cssEase: "linear",
+    pauseOnHover: false,
+    pauseOnFocus: false,
+    swipeToSlide: true,
+    draggable: true,
+    responsive: [
+      {
+        breakpoint: 1280,
+        settings: {
+          slidesToShow: 3,
+        },
+      },
+      {
+        breakpoint: 1024,
+        settings: {
+          slidesToShow: 2,
+        },
+      },
+      {
+        breakpoint: 640,
+        settings: {
+          slidesToShow: 1,
+        },
+      },
+    ],
+  };
+
+  const handleCardPointerDown = (e) => {
+    pointerDownRef.current = { x: e.clientX, y: e.clientY };
+  };
+
+  const handleCardClick = (e, item) => {
+    const distance = Math.hypot(
+      e.clientX - pointerDownRef.current.x,
+      e.clientY - pointerDownRef.current.y
+    );
+    if (distance < 8) {
+      onSelectCase?.(item);
+    }
+  };
 
   return (
     <section
@@ -430,7 +384,6 @@ export default function AiSolutionsCaseStudySection({
     >
       {/* Animated Spiral Background */}
       <VortexBackground />
-
       {/* Section Content */}
       <div className="container-fluid relative z-10">
         <div className="relative z-10 max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-16">
@@ -438,7 +391,6 @@ export default function AiSolutionsCaseStudySection({
           {/* Header */}
           <div className="max-w-[920px] mx-auto text-center">
             <p
-              ref={eyebrowRef}
               className="text-[#DC2D26]"
               style={{
                 fontFamily: "'Montserrat', sans-serif",
@@ -451,71 +403,72 @@ export default function AiSolutionsCaseStudySection({
               What We Do
             </p>
 
-            <h3 className="mt-4 overflow-visible font-futura-headline font-bold text-white text-[38px] leading-[46px] sm:text-[52px] sm:leading-[62px] lg:text-[60px] lg:leading-[73px] tracking-[-0.02em]">
-              <span
-                ref={line1Ref}
-                className="block"
-              >
-                Intelligent Digital Solutions for
-              </span>
-
-              <span
-                ref={line4Ref}
-                className="block font-instrument-serif mt-[-20px] italic font-normal text-[#DC2D26]"
-              >
-             Modern Businesses
+            <h3 className="mt-4 overflow-visible font-futura-headline font-bold text-white">
+              Intelligent Digital Solutions for{" "}
+              <span className="inline-block font-instrument-serif mt-[-20px] italic font-normal text-[#DC2D26]">
+                Modern Businesses
               </span>
             </h3>
 
             <p
-              ref={paraRef}
-              className="mt-4 max-w-[660px] mx-auto text-[#D4D4D8] text-[22px] max-3xl:text-[16px]  max-3xl:mt-4"
+              className="mt-4 max-w-[890px] mx-auto text-[#D4D4D8] text-[22px] max-3xl:text-[16px] max-3xl:mt-4"
               style={{
                 fontFamily: "'Montserrat', sans-serif",
                 fontWeight: 400,
               }}
             >
-          We help businesses make the most of modern technology through creative digital development, AI integration, and intelligent automation. Our solutions are designed to simplify complex processes, improve productivity, and create better digital experiences.
+              We help businesses make the most of modern technology through
+              creative digital development, AI integration, and intelligent
+              automation. Our solutions are designed to simplify complex
+              processes, improve productivity, and create better digital
+              experiences.
             </p>
           </div>
 
-          {/* Cards - Normal Layout */}
-          <div className="mt-14 grid grid-cols-1  lg:grid-cols-4 gap-5">
-            {items.map((item) => (
-              <article
-                key={item.id}
-                onClick={() => onSelectCase?.(item)}
-                className="group relative rounded-[16px] border border-white/10 hover:border-[#DC2D26]/70 bg-[#0d0909]/90 p-4 flex flex-col cursor-pointer transition-colors duration-300"
-              >
-                <div className="relative h-[220px] sm:h-[240px] w-full rounded-[12px] overflow-hidden bg-zinc-900 shrink-0">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    draggable={false}
-                    className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
-                  />
-                </div>
-
-                <div className="pt-5 pb-2 px-1 flex-1 text-left">
-                  <h6
-                    className="font-futura-headline font-bold text-white "
-                    style={{ lineHeight: "100%" }}
+          {/* Continuous Infinite Slick Slider */}
+          <div className="mt-14 -mx-2.5 [mask-image:linear-gradient(to_right,transparent,black_3%,black_97%,transparent)]">
+            <Slider
+              {...sliderSettings}
+              className="[&_.slick-track]:!flex [&_.slick-track]:items-stretch [&_.slick-slide]:!h-auto [&_.slick-slide>div]:h-full [&_.slick-list]:py-3"
+            >
+              {sliderItems.map((item) => (
+                <div key={item._slideKey} className="px-2.5 h-full outline-none">
+                  <article
+                    onPointerDown={handleCardPointerDown}
+                    onClick={(e) => handleCardClick(e, item)}
+                    className="group relative h-full rounded-[16px] border border-white/10 hover:border-[#DC2D26]/70 hover:shadow-[0_12px_36px_-12px_rgba(220,45,38,0.28)] bg-[#0d0909]/90 p-4 flex flex-col cursor-pointer transition-all duration-300"
                   >
-                    {item.title}
-                  </h6>
+                    <div className="relative h-[220px] sm:h-[240px] w-full rounded-[12px] overflow-hidden bg-zinc-900 shrink-0">
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        draggable={false}
+                        className="w-full h-full object-cover object-center transition-transform duration-500 ease-out group-hover:scale-105"
+                      />
+                    </div>
 
-                  <p
-                    className="mt-3 text-[#A1A1AA] text-[17px] max-3xl:text-[15px]"
-                    style={{
-                      fontFamily: "'Montserrat', sans-serif",
-                      fontWeight: 400,
-                    }}
-                  >
-                    {item.description}
-                  </p>
+                    <div className="pt-5 pb-2 px-1 text-left flex-1 flex flex-col">
+                      <h6
+                        className="font-futura-headline font-bold text-white"
+                        style={{ lineHeight: "100%" }}
+                      >
+                        {item.title}
+                      </h6>
+
+                      <p
+                        className="mt-3 text-[#A1A1AA] text-[17px] max-3xl:text-[15px]"
+                        style={{
+                          fontFamily: "'Montserrat', sans-serif",
+                          fontWeight: 400,
+                        }}
+                      >
+                        {item.description}
+                      </p>
+                    </div>
+                  </article>
                 </div>
-              </article>
-            ))}
+              ))}
+            </Slider>
           </div>
 
         </div>

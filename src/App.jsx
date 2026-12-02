@@ -1,6 +1,7 @@
 
-import { useEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { useEffect } from "react";
+
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -10,13 +11,14 @@ import About from "./components/pages/About";
 import Careers from "./components/pages/Careers";
 
 import MainLayout from "./components/MainLayout";
+import SmoothScroll from "./components/SmoothScroll";
 
 gsap.registerPlugin(ScrollTrigger);
 
 function AppContent() {
   const { pathname } = useLocation();
 
-  // Jump to top on route change without fighting Lenis
+  // Scroll to top whenever route changes
   useEffect(() => {
     const lenis = window.__lenis;
 
@@ -44,6 +46,9 @@ function AppContent() {
 function App() {
   return (
     <BrowserRouter>
+      {/* Global Smooth Scroll */}
+      <SmoothScroll />
+
       <AppContent />
     </BrowserRouter>
   );
