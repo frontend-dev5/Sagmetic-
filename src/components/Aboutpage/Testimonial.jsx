@@ -82,7 +82,7 @@ const rightContentRef = useRef(null);
         scrollTrigger: {
           trigger: sectionRef.current,
           start: "top 95%",
-          end: "bottom 30%",
+          end: "bottom 50%",
           scrub: 1,
         },
       });
@@ -124,8 +124,8 @@ const rightContentRef = useRef(null);
         const tl = gsap.timeline({
             scrollTrigger: {
                 trigger: sectionRef.current,
-                start: "top 85%",
-                end: "bottom 45%",
+                start: "top 95%",
+                end: "bottom 50%",
                 scrub: 1.2,
                 markers: false,
             },
@@ -185,20 +185,20 @@ const rightContentRef = useRef(null);
           {/* Left Content */}
           <div
             ref={leftContentRef}
-            className="testimonial-content max-xl:col-span-12 col-span-4"
+            className="testimonial-content max-xl:col-span-12 max-3xl:col-span-5 col-span-4"
           >
             <span className="mb-[10px] block text-[14px] font-semibold text-[#DC2D26]">
               Testimonials
             </span>
 
-            <h2 className="max-w-[490px] text-[46px] font-montserrat font-extrabold leading-[1.12] text-black max-md:text-[28px] max-lg:text-[32px] max-xl:text-[38px] max-2xl:text-[42px]">
+            <h5 className="max-xl:max-w-full max-w-[490px] h5-46 font-montserrat font-extrabold leading-[1.12] text-black ">
               See the Difference Through Their Words
-            </h2>
+            </h5>
           </div>
 
 
           {/* Right Content */}
-          <div    ref={rightContentRef} className="relative max-xl:col-span-12 min-w-0 col-span-8 max-md:p-0 max-lg:p-6 max-xl:p-15 p-25">
+          <div    ref={rightContentRef} className="relative max-xl:col-span-12 min-w-0 max-3xl:col-span-7 col-span-8 max-md:p-0 max-lg:p-6 max-xl:p-15 max-3xl:p-18 p-25">
 
             {/* SVG Background */}
             <div className="testimonial-network absolute right-0 top-0 z-0 h-full w-full overflow-hidden pointer-events-none max-md:w-full">
@@ -262,9 +262,9 @@ const rightContentRef = useRef(null);
               key={activeIndex}
               className="testimonial-content testimonial-info max-w-[735px]"
             >
-              <h3 className="font-montserrat mb-[3px]  max-md:text-[22px]  max-lg:text-[26px] text-[30px] font-bold text-black">
+              <h6 className="font-montserrat mb-[3px] h6-30 font-bold text-black">
                 {testimonialData[activeIndex].name}
-              </h3>
+              </h6>
 
               <p className=" font-montserrat mb-[10px] max-md:text-[14px] text-[16px] font-semibold text-[#DC2D26]">
                 {testimonialData[activeIndex].role}

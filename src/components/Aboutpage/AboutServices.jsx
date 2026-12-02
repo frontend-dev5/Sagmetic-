@@ -23,8 +23,8 @@ function AboutServices() {
             const tl = gsap.timeline({
                 scrollTrigger: {
                     trigger: sectionRef.current,
-                    start: "top 80%",
-                    end: "bottom 40%",
+                    start: "top 95%",
+                    end: "bottom 50%",
                     scrub: 1,
                     // markers: true, // Enable while testing
                 }

@@ -4,6 +4,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 
+
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
 function WhoWeAre() {
@@ -94,8 +95,8 @@ function WhoWeAre() {
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: contentRef.current,
-          start: "top 90%",
-          end: "bottom 40%",
+          start: "top 95%",
+          end: "bottom 50%",
           scrub: 0.7,
           markers: false,
         },
@@ -161,6 +162,8 @@ function WhoWeAre() {
   }, []);
 
 
+
+
   return (
     <section
       ref={sectionRef}
@@ -181,7 +184,7 @@ function WhoWeAre() {
 
           <h2
             ref={wordHeadingRef}
-            className="font-gaucho max-lg:text-[50px] max-xl:text-[80px] text-[106px] font-medium text-center leading-[0.95]"
+            className="font-gaucho  font-medium text-center leading-[0.95]"
           >
             {words.map((word, index) => (
               <span
@@ -211,16 +214,15 @@ function WhoWeAre() {
 
             <div ref={contentRef}>
 
-              <h4
-                ref={titleHeadingRef}
-                className="font-montserrat max-lg:text-[22px] max-xl:text-[25px] text-[30px] font-bold text-black max-md:max-full max-w-[300px]"
+              <h6
+                className="h6-30 font-montserrat max-xl:mb-5 font-bold text-black max-md:max-full max-xl:max-w-full max-w-[300px]"
               >
                 Welcome to{" "}
                 <span className="text-[#DC2D26]">
                   Sagmetic
                 </span>{" "}
                 Infotech
-              </h4>
+              </h6>
 
               <div
                 ref={paragraphsRef}

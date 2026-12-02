@@ -53,7 +53,7 @@ function OurAgency() {
 
                     // Animation timeline
                     const tl = gsap.timeline({
-                        repeat: -1,
+                        // repeat: -1,
                         repeatDelay: 0.5,
                         yoyo: true,
                         scrollTrigger: {
@@ -107,48 +107,35 @@ function OurAgency() {
     }, []);
 
 
-    // ====
     const benefitsHeadingRef = useRef(null);
-
-
-    useEffect(() => {
-        const heading = benefitsHeadingRef.current;
-
-        if (!heading) return;
-
-        const ctx = gsap.context(() => {
-            const letters = heading.querySelectorAll(".benefit-char");
-
-            gsap.set(letters, {
-                opacity: 0,
-                y: 70,
-                rotateX: -90,
-                transformOrigin: "50% 50%",
-            });
-
-            gsap.to(letters, {
-                opacity: 1,
-                y: 0,
-                rotateX: 0,
-                duration: 1,
-                stagger: 0.035,
-                ease: "none",
-                scrollTrigger: {
-                    trigger: heading,
-                    start: "top 85%",
-                    end: "bottom 35%",
-                    scrub: 1,
-                    markers: false,
-                },
-            });
-        }, heading);
-
-        return () => ctx.revert();
-    }, []);
-
     const paragraphRef = useRef(null);
+
     useLayoutEffect(() => {
         const ctx = gsap.context(() => {
+
+            // Heading animation
+            gsap.fromTo(
+                benefitsHeadingRef.current,
+                {
+                    autoAlpha: 0,
+                    y: 40,
+                },
+                {
+                    autoAlpha: 1,
+                    y: 0,
+                    duration: 1,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: benefitsHeadingRef.current,
+                        start: "top 70%",
+                        end: "bottom 50%",
+                        scrub: 1,
+                        markers: false,
+                    },
+                }
+            );
+
+            // Paragraph animation
             const paragraphs = paragraphRef.current.querySelectorAll("p");
 
             gsap.fromTo(
@@ -172,11 +159,11 @@ function OurAgency() {
                     },
                 }
             );
-        }, paragraphRef);
+
+        });
 
         return () => ctx.revert();
     }, []);
-
 
     return (
         <div >
@@ -193,15 +180,11 @@ function OurAgency() {
                         </div>
                         <h4
                             ref={benefitsHeadingRef}
-                            className="leading-tight max-md:text-[26px] max-lg:text-[36px] max-xl:text-[45px] text-[66px] font-extrabold text-white leading-tight max-w-[747px] font-montserrat"
+                            className="h4-66 leading-tight font-extrabold text-white max-xl:max-w-full max-w-[747px] font-montserrat"
                         >
-                            {"Benefits Of Choosing Our Agency".split("").map((char, index) => (
-                                <span key={index} className="benefit-char inline-block">
-                                    {char === " " ? "\u00A0" : char}
-                                </span>
-                            ))}
+                            Benefits Of Choosing Our Agency
                         </h4>
-                        <div ref={paragraphRef} className='mt-6 text-white max-md:text-[16px] text-[18px] font-montserrat max-w-[632px]'>
+                        <div ref={paragraphRef} className='mt-6 text-white max-md:text-[16px] text-[18px] font-montserrat max-xl:max-w-full max-w-[632px]'>
                             <p>
                                 We deliver visually charming, innovative and point-rich web results centered towards your business.
                             </p>

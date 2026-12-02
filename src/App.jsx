@@ -7,6 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Home from "./components/pages/Home";
 import Services from "./components/pages/Services";
 import About from "./components/pages/About";
+import Careers from "./components/pages/Careers";
 
 import MainLayout from "./components/MainLayout";
 
@@ -34,6 +35,7 @@ function AppContent() {
         <Route path="/" element={<Home />} />
         <Route path="/services" element={<Services />} />
         <Route path="/about" element={<About />} />
+        <Route path="/careers" element={<Careers/>} />
       </Route>
     </Routes>
   );
