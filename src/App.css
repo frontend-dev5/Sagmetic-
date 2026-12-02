@@ -60,6 +60,13 @@ h6 {
   color: #fff;
 }
 
+.cta-big {
+  font-family: 'Futura Now Headline';
+  font-size: 41px;
+  font-weight: 700;
+  padding: 20px 40px;
+}
+
 @theme {
   --breakpoint-3xl: 1599px;
   --breakpoint-2xl: 1199px;
@@ -107,6 +114,22 @@ h6 {
   --font-instrument-serif: 'Instrument Serif', Georgia, serif;
 }
 
+/* Font Family Utilities */
+.font-optigaucho {
+  font-family: 'OPTIGaucho', 'Arial Narrow', sans-serif;
+}
+
+.font-montserrat {
+  font-family: 'Montserrat', sans-serif;
+}
+
+.font-futura {
+  font-family: 'Futura Now Headline', 'Futura', sans-serif;
+}
+
+.font-instrument {
+  font-family: 'Instrument Serif', Georgia, serif;
+}
 
 @keyframes sagmeticMarquee {
   0% {
@@ -711,6 +734,56 @@ html::-webkit-scrollbar {
   }
 }
 
+.leftcurve,
+.rightcurve {
+  filter: brightness(0) saturate(100%) invert(27%) sepia(91%) saturate(1950%) hue-rotate(350deg) brightness(88%) contrast(94%);
+}
+
+.cta.cta-hero {
+  border: 0;
+  border-radius: 0;
+  border-top-left-radius: 30px;
+  border-top-right-radius: 30px;
+  display: block;
+}
+
+.hero-btn-wrap:hover .leftcurve,
+.hero-btn-wrap:hover .rightcurve {
+  filter: unset;
+  transition: .2s;
+}
+
+.hero-stats-marquee::after {
+  content: '';
+  position: absolute;
+  background-color: #000;
+  left: 0;
+  bottom: 0;
+  height: 100%;
+  width: 21%;
+}
+
+.common-brown-zoom {
+  animation: commonBrownZoom 18s ease-in-out infinite;
+  transform-origin: center center;
+  z-index: 1;
+}
+
+@keyframes commonBrownZoom {
+  0% {
+    transform: scale(1) ;
+    ;
+  }
+
+  50% {
+    transform: scaleX(1.12) ;
+  }
+
+  100% {
+    transform: scale(1);
+    ;
+  }
+}
 
 /* responsive css below  */
 @media(max-width:1599px) {
@@ -722,10 +795,24 @@ html::-webkit-scrollbar {
   .container-fluid {
     padding-inline: 30px;
   }
+
   .cta {
     padding: 16px 30px;
     font-size: 14px;
-}
+  }
+
+  .cta-big {
+    font-size: 23px;
+  }
+
+  br {
+    display: none;
+  }
+
+  .cta.cta-hero {
+    padding-top: 15px;
+    padding-bottom: 13px;
+  }
 }
 
 @media (max-width:575px) {
