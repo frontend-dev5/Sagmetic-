@@ -2,9 +2,18 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-// import "../path/to/ExpertiseSpotlightSection.css";
+import SliderImport from "react-slick";
+
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
 
 gsap.registerPlugin(ScrollTrigger);
+
+// Handle module export
+const Slider =
+  typeof SliderImport === "function"
+    ? SliderImport
+    : SliderImport.default;
 
 const slides = [
   {
@@ -44,14 +53,24 @@ export default function ExpertiseSpotlightSection({
 
   const [activeSlide, setActiveSlide] = useState(0);
 
-  // Autoplay Slider
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveSlide((prev) => (prev + 1) % slides.length);
-    }, 3500);
-
-    return () => clearInterval(interval);
-  }, []);
+  // React Slick Settings
+  const sliderSettings = {
+    dots: false,
+    arrows: false,
+    infinite: true,
+    speed: 600,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+    autoplay: true,
+    autoplaySpeed: 3500,
+    pauseOnHover: false,
+    pauseOnFocus: false,
+    fade: true,
+    cssEase: "ease-in-out",
+    beforeChange: (current, next) => {
+      setActiveSlide(next);
+    },
+  };
 
   // Main Section Animation
   useEffect(() => {
@@ -101,8 +120,6 @@ export default function ExpertiseSpotlightSection({
     return () => ctx.revert();
   }, []);
 
-  const currentSlide = slides[activeSlide];
-
   return (
     <section
       ref={sectionRef}
@@ -121,48 +138,50 @@ export default function ExpertiseSpotlightSection({
             className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center z-0"
           />
 
-          {/* Slider */}
-          {/* Slider */}
-<div className="relative z-10 my-auto flex justify-center lg:justify-end">
-  <div className="moving-slider w-full max-w-[585px] rounded-[20px] border border-white/20 backdrop-blur-[10px] bg-[#0000003d]" >
-    <div
-      key={activeSlide}
-      className="slider-bx min-h-[360px] w-full p-[35px] flex flex-col justify-between animate-[slideFade_0.6s_ease_both]"
-    >
-      {/* Badge */}
-      <span
-        className="inline-flex self-start rounded-[3px] border-[0.5px] border-transparent px-[13px] py-[9px] text-[#DC2D26] text-[18px] font-normal font-['Montserrat'] max-3xl:text-[13px] max-3xl:px-[11px]"
-        style={{
-          background:
-            "linear-gradient(90deg, rgba(222,45,38,0.1) 50%, rgba(255,255,255,0.1) 100%) padding-box, linear-gradient(90deg, rgba(220,45,38,0.21) 0%, rgba(220,45,38,0.05) 100%) border-box",
-        }}
-      >
-        {currentSlide.badge}
-      </span>
+          {/* Slick Slider */}
+          <div className="relative z-10 my-auto flex justify-center lg:justify-end">
+            <div className="moving-slider w-full max-w-[585px] rounded-[20px] border border-white/20 backdrop-blur-[10px] bg-[#0000003d]">
+              <Slider {...sliderSettings}>
+                {slides.map((slide, index) => (
+                  <div key={index}>
+                    <div className="slider-bx min-h-[360px] w-full p-[35px] flex flex-col justify-between">
+                      {/* Badge */}
+                      <span
+                        className="inline-flex self-start rounded-[3px] border-[0.5px] border-transparent px-[13px] py-[9px] text-[#DC2D26] text-[18px] font-normal font-['Montserrat'] max-3xl:text-[13px] max-3xl:px-[11px]"
+                        style={{
+                          background:
+                            "linear-gradient(90deg, rgba(222,45,38,0.1) 50%, rgba(255,255,255,0.1) 100%) padding-box, linear-gradient(90deg, rgba(220,45,38,0.21) 0%, rgba(220,45,38,0.05) 100%) border-box",
+                        }}
+                      >
+                        {slide.badge}
+                      </span>
 
-      {/* Content */}
-      <div className="mt-[45px]">
-        <h5 className="mb-[18px] text-white font-['Futura_Now_Headline'] text-[clamp(32px,4vw,48px)] font-normal leading-[1.1] h5-40">
-          {currentSlide.heading}
-        </h5>
+                      {/* Content */}
+                      <div className="mt-[45px]">
+                        <h5 className="mb-[18px] text-white font-['Futura_Now_Headline'] text-[clamp(32px,4vw,48px)] font-normal leading-[1.1] h5-40">
+                          {slide.heading}
+                        </h5>
 
-        <p className="m-0 text-white font-['Montserrat'] text-[20px] font-normal max-3xl:text-[16px]">
-          {currentSlide.description}
-        </p>
-      </div>
+                        <p className="m-0 text-white font-['Montserrat'] text-[20px] font-normal max-3xl:text-[16px]">
+                          {slide.description}
+                        </p>
+                      </div>
 
-      {/* Slide Number */}
-      <div className="mt-[75px] flex justify-start">
-        <p className="m-0 text-white font-['Montserrat'] text-[14px] font-normal">
-          <span className="text-[24px] font-medium">
-            {activeSlide + 1} /
-          </span>
-          {slides.length}
-        </p>
-      </div>
-    </div>
-  </div>
-</div>
+                      {/* Slide Number */}
+                      <div className="mt-[75px] flex justify-start">
+                        <p className="m-0 text-white font-['Montserrat'] text-[14px] font-normal">
+                          <span className="text-[24px] font-medium">
+                            {activeSlide + 1} /
+                          </span>
+                          {slides.length}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </Slider>
+            </div>
+          </div>
 
           {/* Bottom Line */}
           <p

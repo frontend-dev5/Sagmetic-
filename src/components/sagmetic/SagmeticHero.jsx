@@ -1,3 +1,4 @@
+
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -36,6 +37,7 @@ const SagmeticHero = ({
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  const [contactPopupOpen, setContactPopupOpen] = useState(false);
 
   const heroRef = useRef(null);
   const bgRef = useRef(null);
@@ -96,7 +98,6 @@ const SagmeticHero = ({
 
     // Desktop animations
     mm.add("(min-width: 1024px)", () => {
-      // Hero content entrance
       gsap.fromTo(
         '[data-hero-stagger="true"]',
         { y: 28, opacity: 0 },
@@ -163,11 +164,48 @@ const SagmeticHero = ({
     return () => mm.revert();
   }, [splashDone, splashDelaySeconds]);
 
+  // Prevent background scrolling while popup is open
+  useEffect(() => {
+    document.body.style.overflow = contactPopupOpen ? "hidden" : "";
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [contactPopupOpen]);
+
+  // Close popup with Escape key
+  useEffect(() => {
+    if (!contactPopupOpen) return;
+
+    const handleEscape = (event) => {
+      if (event.key === "Escape") {
+        setContactPopupOpen(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleEscape);
+
+    return () => {
+      window.removeEventListener("keydown", handleEscape);
+    };
+  }, [contactPopupOpen]);
+
+  // Contact form submission
+  const handleContactSubmit = (e) => {
+    e.preventDefault();
+
+    const formData = Object.fromEntries(new FormData(e.currentTarget));
+
+    onContactClick?.(formData);
+
+    setContactPopupOpen(false);
+  };
+
   return (
     <section
       ref={heroRef}
       id="home"
-      className="relative w-full overflow-hidden bg-[#050303] text-white flex flex-col justify-between selection:bg-[#DE2D26] selection:text-white pt-[150px]"
+      className="relative w-full overflow-hidden bg-[#050303] text-white flex flex-col justify-between selection:bg-[#DE2D26] selection:text-white pt-[180px]"
     >
       {/* Animated Background Image */}
       <div
@@ -176,24 +214,11 @@ const SagmeticHero = ({
         style={{ backgroundImage: `url(${bannerImg})` }}
       />
 
-      {/* Top crimson ambient glow */}
-      {/* <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 -top-[240px] -translate-x-1/2 w-[760px] h-[520px] rounded-full blur-[130px] opacity-55 z-0"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(222,45,38,0.65) 0%, rgba(222,45,38,0.2) 50%, rgba(0,0,0,0) 75%)",
-        }}
-      /> */}
-
-      {/* Interactive SVG AI chip background */}
-      {/* <AiChipCurrentBg triggerRef={heroRef} /> */}
-
-      <div className="container relative z-10">
-        {/* Center Hero Headline */}
+      {/* Center Hero Headline */}
+      <div className="container relative">
         <div
           ref={contentRef}
-          className="relative z-20 max-w-[1360px] w-full mx-auto flex flex-col items-center text-center select-none will-change-transform"
+          className="relative max-w-[970px] max-3xl:max-w-[930px] w-full mx-auto flex flex-col items-center text-center select-none will-change-transform"
         >
           <p
             data-hero-stagger="true"
@@ -218,19 +243,11 @@ const SagmeticHero = ({
               agencyRef.current = node;
             }}
           />
-
-          {/* Hero Button */}
-          <div className="mt-14">
-          
-            <a href="" className="cta">
-              Let's Discuss Your Project
-            </a>
-          </div>
         </div>
       </div>
 
       {/* Bottom Stats Marquee Strip */}
-      <div className="group relative z-20 bg-black/75 overflow-hidden  select-none mt-[80px] py-5">
+      <div className="hero-stats-marquee group relative bg-black/75 overflow-hidden select-none mt-[100px] py-5">
         <div className="flex w-max animate-stats-marquee group-hover:[animation-play-state:paused] will-change-transform">
           {[0, 1].map((dupIdx) => (
             <div
@@ -263,6 +280,123 @@ const SagmeticHero = ({
           ))}
         </div>
       </div>
+
+      {/* Hero Button */}
+      <div className="hero-btn-wrap absolute bottom-0 left-0 mt-14 ml-[100px] bg-black cursor-pointer">
+        <button
+          type="button"
+          onClick={() => setContactPopupOpen(true)}
+          className="cta cta-hero cursor-pointer"
+        >
+          Let's Discuss Your Project
+        </button>
+
+        <img
+          className="leftcurve absolute -left-[17px] bottom-0"
+          src="/src/assets/left-curve.png"
+          alt=""
+        />
+
+        <img
+          className="rightcurve absolute -right-4 bottom-0"
+          src="/src/assets/right-curve.png"
+          alt=""
+        />
+      </div>
+
+      {/* Contact Popup */}
+      {contactPopupOpen && (
+        <div
+          className="fixed inset-0 z-[999] flex items-center justify-center bg-black/70 backdrop-blur-md px-4 py-8"
+          onClick={() => setContactPopupOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="contact-popup-title"
+            className="relative w-full max-w-[500px] max-h-full overflow-y-auto bg-white border border-[#DC2D26]/40 rounded-[30px] p-7 sm:p-10 lg:p-12 shadow-[0_25px_100px_rgba(0,0,0,0.35)]"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Close Button */}
+            <button
+              type="button"
+              onClick={() => setContactPopupOpen(false)}
+              className="absolute top-5 right-5 w-10 h-10 rounded-full bg-[#F5F5F5] flex items-center justify-center text-black hover:bg-[#DC2D26] hover:text-white transition-colors duration-300"
+              aria-label="Close contact form"
+            >
+              <X size={20} />
+            </button>
+
+            {/* Heading */}
+            <div className="mb-5 pr-10">
+              <p className="font-['Montserrat',sans-serif] text-[12px] font-semibold uppercase tracking-[0.12em] text-[#DC2D26] mb-3">
+                Get in touch
+              </p>
+
+              <h6
+                id="contact-popup-title"
+                className="font-futura-headline font-extrabold text-black"
+              >
+                Let&apos;s Connect
+                <span className="text-[#DC2D26]">.</span>
+              </h6>
+
+              <p className="mt-1 font-['Montserrat',sans-serif] text-[14px] sm:text-[15px] leading-relaxed text-[#777777]">
+                Tell us a little about your project. We&apos;d love to hear from
+                you.
+              </p>
+            </div>
+
+            {/* Contact Form */}
+            <form onSubmit={handleContactSubmit} className="w-full">
+              {/* Contact Field */}
+              <div className="mb-4">
+                <label
+                  htmlFor="contact"
+                  className="block font-['Montserrat',sans-serif] text-[16px] font-semibold text-black mb-2"
+                >
+                  Name
+                </label>
+
+                <input
+                  type="text"
+                  id="contact"
+                  name="contact"
+                  placeholder="Your name or contact details"
+                  required
+                  className="w-full h-[58px] px-5 rounded-[12px] border border-[#DC2D26]/40 bg-white text-black placeholder:text-[#D0D0D0] font-['Montserrat',sans-serif] text-[15px] outline-none focus:border-[#DC2D26] focus:ring-2 focus:ring-[#DC2D26]/10 transition-all duration-300"
+                />
+              </div>
+
+              {/* Message Field */}
+              <div className="mb-8">
+                <label
+                  htmlFor="message"
+                  className="block font-['Montserrat',sans-serif] text-[16px] font-semibold text-black mb-2"
+                >
+                  Message
+                </label>
+
+                <textarea
+                  id="message"
+                  name="message"
+                  placeholder="Tell us about your project..."
+                  rows="3"
+                  required
+                  className="w-full px-5 py-4 rounded-[12px] border border-[#DC2D26]/40 bg-white text-black placeholder:text-[#D0D0D0] font-['Montserrat',sans-serif] text-[15px] outline-none resize-none focus:border-[#DC2D26] focus:ring-2 focus:ring-[#DC2D26]/10 transition-all duration-300"
+                />
+              </div>
+
+              {/* Submit Button */}
+              <div className="flex justify-end">
+                <button type="submit" className="cta">
+                  Submit
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

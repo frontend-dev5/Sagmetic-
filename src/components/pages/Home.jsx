@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 
-import SmoothScroll from "../SmoothScroll";
+// import SmoothScroll from "../SmoothScroll";
 import "../../css/home.css";
 import SagmeticHero from "../sagmetic/SagmeticHero";
 import AboutSagmeticSection from "../sagmetic/AboutSagmeticSection";
@@ -9,7 +9,7 @@ import ExpertiseSpotlightSection from "../sagmetic/ExpertiseSpotlightSection";
 import AiSolutionsCaseStudySection from "../sagmetic/AiSolutionsCaseStudySection";
 import WhatWeDoSection from "../sagmetic/WhatWeDoSection";
 import FeaturedWorkSection from "../sagmetic/FeaturedWorkSection";
-import AiWorkflowSection from "../sagmetic/AiWorkflowSection";
+// import AiWorkflowSection from "../sagmetic/AiWorkflowSection";
 import StatsAndCtaSection from "../sagmetic/StatsAndCtaSection";
 import FaqSection from "../sagmetic/FaqSection";
 import PageLoader from "../sagmetic/PageLoader";
@@ -21,7 +21,7 @@ export default function Home() {
   return (
     <>
       <div className="global-heading">
-        <SmoothScroll />
+        {/* <SmoothScroll /> */}
         {/* Smooth Scroll - Home Page Only */}
         {/* <SmoothScroll start={splashDone} /> */}
         {/*       
@@ -40,7 +40,7 @@ export default function Home() {
         <WhatWeDoSection />
 
         <FeaturedWorkSection />
-        <AiWorkflowSection />
+        {/* <AiWorkflowSection /> */}
         <StatsAndCtaSection />
         <FaqSection />
       </div>
