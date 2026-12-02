@@ -8,7 +8,7 @@ const NAV_ITEMS = [
   { label: "Services", href: "/services", hasDropdown: true },
   { label: "AI Solutions", href: "#ai-solutions" },
   { label: "Case Study", href: "#case-study" },
-  { label: "Careers", href: "#careers" },
+  { label: "Careers", href: "/careers" },
 ];
 
 function Header({ onContactClick }) {
