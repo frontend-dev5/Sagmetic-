@@ -127,7 +127,7 @@ export default function AboutBanner() {
 
                     <h1
                         ref={headingRef}
-                        className=" max-w-[970px] text-white max-md:text-[40px] max-lg:text-55px] max-xl:text-[75px] max-2xl:text-[100px] text-[126px] font-medium uppercase leading-[1.2] font-['OPTIGaucho']"
+                        className="max-2xl:max-w-[750px] max-3xl:max-w-[810px] max-w-[970px] text-white h1-126 font-medium uppercase leading-[1.2] font-['OPTIGaucho']"
                     >
                         We help you innovate
                         and accelerate!

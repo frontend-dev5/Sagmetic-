@@ -839,10 +839,30 @@ html::-webkit-scrollbar {
     height: 50px;
 
   }
+}
 
-  .cta.cta-hero {
-    padding-top: 12px;
-    padding-bottom: 11px;
-    font-size: 12px !important;
+
+.services-pagination .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  background: #666666;
+  opacity: 1;
+  margin: 0 !important;
+  transition: all 0.3s ease;
+}
+
+.services-pagination .swiper-pagination-bullet-active {
+  width: 8px;
+  height: 8px;
+  background: #DC2D26;
+}
+
+.servicesSwiper {
+  overflow: visible;
+}
+
+@media (max-width: 639px) {
+  .servicesSwiper {
+    overflow: hidden;
   }
 }

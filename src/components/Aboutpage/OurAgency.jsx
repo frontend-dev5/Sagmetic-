@@ -184,7 +184,7 @@ function OurAgency() {
                         >
                             Benefits Of Choosing Our Agency
                         </h4>
-                        <div ref={paragraphRef} className='mt-6 text-white max-md:text-[16px] text-[18px] font-montserrat max-xl:max-w-full max-w-[632px]'>
+                        <div ref={paragraphRef} className='mt-6 text-white max-md:text-[16px] max-3xl:text-[17px] text-[18px] font-montserrat max-xl:max-w-full max-w-[632px]'>
                             <p>
                                 We deliver visually charming, innovative and point-rich web results centered towards your business.
                             </p>

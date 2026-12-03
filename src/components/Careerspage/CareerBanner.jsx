@@ -128,7 +128,7 @@ function CareerBanner() {
 
                         <h1
                             ref={headingRef}
-                            className="h1-126 max-w-[970px] text-white font-medium uppercase leading-[1.2] font-['OPTIGaucho']"
+                            className="h1-126 max-3xl:max-w-[710px] max-w-[970px] text-white font-medium uppercase leading-[1.2] font-['OPTIGaucho']"
                         >
                             Build Your Future. Stay True.
                         </h1>

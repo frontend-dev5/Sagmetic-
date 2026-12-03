@@ -88,9 +88,9 @@ export default function MainServiceCard() {
           className="service-card group border border-[#0000001a] rounded-[25px] py-[56px] mb-[30px] hover:shadow-[60px_36px_94px_0px_#0126391C] transition-shadow duration-300 hover:border-transparent relative overflow-hidden"
         >
           <div className="card-inner text-center relative z-[1]">
-            <h5 className="font-montserrat font-bold text-[30px] pb-[10px]">
+            <h6 className=" h6-30 font-montserrat font-bold  pb-[10px]">
               {service.title}
-            </h5>
+            </h6>
 
             <div className="crd-cntnt font-montserrat font-normal text-[18px] text-[#807F7F] max-w-[800px] mx-auto max-3xl:text-[16px]">
               <p>{service.description}</p>

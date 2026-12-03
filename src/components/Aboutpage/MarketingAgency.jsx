@@ -47,7 +47,7 @@ function MarketingAgency() {
                     className="relative z-20 -mt-7 flex justify-center">
                         <button
                             type="button"
-                            className="group relative inline-flex max-md:text-[22px]  max-lg:text-[30px] max-xl:text-[35px] text-[40px]  max-md:py-4   max-lg:py-6  py-8 max-md:px-8  max-lg:px-16  max-xl:px-24 px-30  cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-[#DC2D26] px-8 text-[#FFFFFF] "
+                            className="group relative inline-flex max-md:text-[20px]  max-lg:text-[26px] max-xl:text-[32px] text-[40px]  max-md:py-4   max-lg:py-6  py-8 max-md:px-8  max-lg:px-16  max-xl:px-24 px-30  cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-[#DC2D26] px-8 text-[#FFFFFF] "
                             style={{
                                 fontFamily: "Montserrat, sans-serif",
                                 fontWeight: 700,                               

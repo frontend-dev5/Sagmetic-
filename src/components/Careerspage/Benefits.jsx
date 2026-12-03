@@ -22,12 +22,12 @@ const Benefits = () => {
   ];
 
   return (
-    <section className="w-full bg-white py-[120px]">
+    <section className="w-full bg-white max-md:py-[50px] max-lg:py-[70px] max-2xl:py-[100px] py-[120px] overflow-hidden">
       <div className="container">
         <div className="font-montserrat grid  grid-cols-12 items-center gap-7 ">
 
 
-          <div data-aos="fade-right" className="col-span-5"> {/* BENEFITS LIST */}
+          <div data-aos="fade-right" className="max-xl:col-span-12 col-span-5"> {/* BENEFITS LIST */}
 
             <h5 className="h5-46  font-extrabold leading-tight text-black ">
               Benefits Of Choosing
@@ -35,7 +35,7 @@ const Benefits = () => {
               Our Agency
             </h5>
 
-            <p className="mt-4 text-[18px]  leading-[1.8]  text-[#807F7F]">
+            <p className="mt-4 max-xl:text-[16px] max-3xl:text-[17px] text-[18px]  leading-[1.8]  text-[#807F7F]">
               Joining our team means becoming part of a dynamic and
               innovative organization that values creativity, collaboration,
               and growth. You will have the chance to work on fascinating
@@ -46,7 +46,7 @@ const Benefits = () => {
             </p>
 
            
-            <div className="mt-5 grid grid-cols-2 gap-x-6 gap-y-4">
+            <div className="mt-5 grid max-md:grid-cols-1 grid-cols-2 gap-x-6 gap-y-4">
 
               {benefits.map((item, index) => (
                 <div
@@ -87,7 +87,7 @@ const Benefits = () => {
 
           <div
             data-aos="fade-left"
-            className="pl-5 col-span-6 grid h-[580px] grid-cols-2 grid-rows-2 gap-5"
+            className="max-xl:pl-0 pl-5 max-xl:col-span-12 col-span-6 grid max-md:h-full h-[580px] max-md:grid-cols-1 grid-cols-2 grid-rows-2 gap-5"
           >
 
             <div className="row-span-2 h-full overflow-hidden rounded-xl">
