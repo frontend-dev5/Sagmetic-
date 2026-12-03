@@ -79,14 +79,14 @@ export default function PageLoader() {
       /> */}
 
       {/* Pulsating Network Background */}
-      <div
-        className={`absolute inset-0 z-1000 transition-opacity duration-700  ${
+      {/* <div
+        className={`absolute inset-0 z-1000 transition-opacity duration-700  opacity-0  ${
           isExiting ? "opacity-0" : "opacity-100"
         }`}
       >
         <PulsatingNetwork />
-      </div>
-{/* <div className="overlay z-[1000] absolute inset-0 w-full h-full bg-black/50"></div> */}
+      </div> */}
+      {/* <div className="overlay z-[1000] absolute inset-0 w-full h-full bg-black/50"></div> */}
       {/* Top half */}
       <div
         className={`absolute left-0 top-0 z-20 h-1/2 w-full bg-black
@@ -139,10 +139,7 @@ export default function PageLoader() {
             {progress}%
           </span> */}
 
-
         {/* </div> */}
-
-
       </div>
     </div>
   );
