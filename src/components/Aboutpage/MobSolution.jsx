@@ -165,7 +165,7 @@ function MobSolution() {
                         <div className=' max-lg:col-span-12 max-xl:col-span-8 col-span-6'>
                             <div
                                 ref={paragraphRef}
-                                className='max-md:text-[16px] text-[18px] text-[#807F7F] font-montserrat '>
+                                className='max-md:text-[16px] max-3xl:text-[17px] text-[18px] text-[#807F7F] font-montserrat '>
                                 <p>
                                     We take great pride in our work and strive to deliver exceptional results with every project we undertake. Our web development team has expertise in creating stunning websites that are both aesthetically pleasing and user-friendly. Our web design team focuses on designing websites that are both visually appealing and functional, making sure they provide a wonderful user experience. We also provide digital marketing services that help businesses get their message across to the right audience. Our team of professionals can help businesses enhance their online presence and draw in more clients through social media marketing and search engine optimization.
                                 </p>

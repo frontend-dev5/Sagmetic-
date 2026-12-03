@@ -270,7 +270,7 @@ const rightContentRef = useRef(null);
                 {testimonialData[activeIndex].role}
               </p>
 
-              <p className=" font-montserrat  max-md:text-[16px] text-[18px] leading-[1.6] text-[#807F7F]">
+              <p className=" font-montserrat  max-md:text-[16px] max-3xl:text-[17px] text-[18px] leading-[1.6] text-[#807F7F]">
                 {testimonialData[activeIndex].description}
               </p>
             </div>

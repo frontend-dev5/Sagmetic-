@@ -106,7 +106,7 @@ function Opportunities() {
 
     return (
         <>
-            <section className="max-md:py-[50px] max-lg:py-[70px] max-2xl-[100px] pt-[120px] pb-[46px]">
+            <section className="max-md:pt-[50px] max-lg:pt-[70px] max-2xl-[100px] pt-[120px] pb-[46px]">
                 <div className="container">
                     {/* <h2 className="font-gaucho text-center uppercase ">
                         Trending Opportunities
@@ -116,7 +116,7 @@ function Opportunities() {
                     <div className="text-center uppercase mb-4">
                         <h2
                             ref={wordHeadingRef}
-                            className="font-gaucho font-medium text-center leading-[0.95]"
+                            className="h2-106 font-gaucho font-medium text-center leading-[0.95]"
                         >
                             {words.map((word, index) => (
                                 <span

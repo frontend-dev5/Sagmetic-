@@ -180,11 +180,11 @@ function WhoWeAre() {
 
 
         {/* Word Fill Heading */}
-        <div className="max-w-[1100px] mx-auto mb-[65px]">
+        <div className="max-2xl:max-w-[750px] max-w-[1100px] mx-auto max-md:mb-[50px] mb-[65px]">
 
           <h2
             ref={wordHeadingRef}
-            className="font-gaucho  font-medium text-center leading-[0.95]"
+            className="font-gaucho h2-106  font-medium text-center leading-[0.95]"
           >
             {words.map((word, index) => (
               <span
@@ -226,7 +226,7 @@ function WhoWeAre() {
 
               <div
                 ref={paragraphsRef}
-                className="max-md:text-[16px] text-[18px] text-[#807F7F] font-montserrat"
+                className="max-md:text-[16px] max-3xl:text-[17px] text-[18px] text-[#807F7F] font-montserrat"
               >
                 <p>
                   A company founded in 2017 with a passion for creating

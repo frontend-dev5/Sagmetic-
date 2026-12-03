@@ -4,6 +4,7 @@ import Opportunities from '../Careerspage/Opportunities'
 import MarketingAgency from '../Aboutpage/MarketingAgency'
 import Designation from '../Careerspage/Designation'
 import Benefits from '../Careerspage/Benefits'
+import SupportBox from '../sagmetic/SupportBox'
 
 
 function Careers() {
@@ -13,8 +14,9 @@ function Careers() {
         <CareerBanner/>
         <Opportunities/>
         <Designation/>
-        <MarketingAgency/>
+        <MarketingAgency/>        
         <Benefits/>
+        <SupportBox/>
        
       </div>
     </>

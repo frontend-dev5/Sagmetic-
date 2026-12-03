@@ -233,7 +233,7 @@ export default function Designation() {
     };
 
     return (
-        <section className="min-h-screen bg-white pb-[120px]">
+        <section className=" bg-white max-md:pb-[50px] max-lg:pb-[70px] max-2xl:pb-[100px] pb-[120px]">
            <div className="container">
             <div className=" space-y-7" >
 
@@ -243,7 +243,7 @@ export default function Designation() {
                     return (
                         <article
                             key={job.id}
-                            className={`font-montserrat rounded-xl border border-[#DC2D261C] bg-white p-8  transition-shadow duration-300 ${isExpanded
+                            className={`font-montserrat rounded-xl border border-[#DC2D261C] bg-white max-md:p-5 p-8  transition-shadow duration-300 ${isExpanded
                                     ? "hover:shadow-[60px_36px_94px_0px_#0126391C]"
                                     : "hover:shadow-md"
                                 }`}
@@ -252,7 +252,7 @@ export default function Designation() {
                             {/* Header */}
                             <div className="font-montserrat flex items-center justify-between gap-3">
 
-                                <h6 className=" text-[22px] font-semibold text-[#DC2D26]">
+                                <h6 className="h6-22 font-semibold text-[#DC2D26]">
                                     {job.title}
                                 </h6>
 
@@ -261,7 +261,7 @@ export default function Designation() {
                                     onClick={() => toggleJob(job.id)}
                                     aria-expanded={isExpanded}
                                     aria-controls={`job-content-${job.id}`}
-                                    className="shrink-0 text-[18px] font-medium text-[#DC2D26] underline underline-offset-2 hover:text-[#DC2D26]/[0.8]"
+                                    className="shrink-0 max-md:text-[12px] max-xl:text-[14px] max-3xl:text-[17px] text-[18px] font-medium text-[#DC2D26] underline underline-offset-2 hover:text-[#DC2D26]/[0.8]"
                                 >
                                     {isExpanded ? "Read Less" : "Read More"}
                                 </button>
@@ -269,7 +269,7 @@ export default function Designation() {
                             </div>
 
                             {/* Job Information */}
-                            <div className="mt-1.5 flex  font-montserrat font-medium flex-wrap items-center gap-3 text-[18px] text-black">
+                            <div className="mt-1.5 flex  font-montserrat font-medium flex-wrap items-center gap-3 max-md:text-[14px] max-xl:text-[16px] max-3xl:text-[17px] text-[18px] text-black">
 
                                 <span className="flex items-center gap-1">
                                     <MapPin size={13} />
@@ -295,7 +295,7 @@ export default function Designation() {
                                 <div className="mt-9">
 
                                     {/* Description */}
-                                    <p className="mb-2 text-[20px] font-semibold text-black ">
+                                    <p className="mb-2 max-xl:text-[18px]  text-[20px] font-semibold text-black ">
                                         Job Description:
                                     </p>
 
@@ -304,7 +304,7 @@ export default function Designation() {
                                     </p>
 
                                     {/* Responsibilities */}
-                                    <p className=" mt-5 mb-2 text-[20px] font-semibold text-black ">
+                                    <p className=" mt-5 mb-2 max-xl:text-[18px]  text-[20px] font-semibold text-black ">
                                         Key Responsibilities:
                                     </p>
 
@@ -321,7 +321,7 @@ export default function Designation() {
                                     </ul>
 
                                     {/* Qualifications */}
-                                    <p className=" mt-5 mb-2 text-[20px] font-semibold text-black ">
+                                    <p className=" mt-5 mb-2 max-xl:text-[18px]  text-[20px] font-semibold text-black ">
                                         Required Skills and Qualifications:
                                     </p>
 

@@ -126,7 +126,7 @@ function OurApproach() {
                             </h6>
 
                             {/* Card Description */}
-                            <p className="max-md:text-[16px] text-[18px] font-normal leading-[1.5] text-[#807F7F]">
+                            <p className="max-md:text-[16px] max-3xl:text-[17px] text-[18px] font-normal leading-[1.5] text-[#807F7F]">
                                 {item.description}
                             </p>
 

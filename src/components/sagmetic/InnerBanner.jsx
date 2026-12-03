@@ -65,7 +65,7 @@ export default function InnerBanner() {
 
           <h1
             ref={headingRef}
-            className="text-white text-[126px] font-medium uppercase leading-[1.2] font-['OPTIGaucho']"
+            className="text-white h1-126 font-medium uppercase leading-[1.2] font-['OPTIGaucho']"
           >
             Services we can <br /> help you with
           </h1>
