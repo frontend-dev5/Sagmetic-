@@ -13,7 +13,8 @@ import FeaturedWorkSection from "../sagmetic/FeaturedWorkSection";
 import StatsAndCtaSection from "../sagmetic/StatsAndCtaSection";
 import FaqSection from "../sagmetic/FaqSection";
 import PageLoader from "../sagmetic/PageLoader";
-
+import LetsBuild from "../sagmetic/LetsBuild";
+import BuildingSmarter from "../sagmetic/BuildingSmarter";
 export default function Home() {
   const [splashDone, setSplashDone] = useState(false);
   const footerRef = useRef(null);
@@ -38,10 +39,11 @@ export default function Home() {
         <ExpertiseSpotlightSection />
         <AiSolutionsCaseStudySection />
         <WhatWeDoSection />
-
+        <BuildingSmarter />
         <FeaturedWorkSection />
         {/* <AiWorkflowSection /> */}
         <StatsAndCtaSection />
+        <LetsBuild />
         <FaqSection />
       </div>
     </>

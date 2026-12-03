@@ -67,6 +67,11 @@ h6 {
   padding: 20px 40px;
 }
 
+.cta-white {
+  background-color: #fff;
+  color: #000;
+}
+
 @theme {
   --breakpoint-3xl: 1599px;
   --breakpoint-2xl: 1199px;
@@ -734,10 +739,11 @@ html::-webkit-scrollbar {
   }
 }
 
+/* 
 .leftcurve,
 .rightcurve {
   filter: brightness(0) saturate(100%) invert(27%) sepia(91%) saturate(1950%) hue-rotate(350deg) brightness(88%) contrast(94%);
-}
+} */
 
 .cta.cta-hero {
   border: 0;
@@ -771,12 +777,12 @@ html::-webkit-scrollbar {
 
 @keyframes commonBrownZoom {
   0% {
-    transform: scale(1) ;
+    transform: scale(1);
     ;
   }
 
   50% {
-    transform: scaleX(1.12) ;
+    transform: scaleX(1.12);
   }
 
   100% {
@@ -797,7 +803,7 @@ html::-webkit-scrollbar {
   }
 
   .cta {
-    padding: 16px 30px;
+    padding: 13px 30px;
     font-size: 14px;
   }
 
@@ -810,8 +816,20 @@ html::-webkit-scrollbar {
   }
 
   .cta.cta-hero {
-    padding-top: 15px;
-    padding-bottom: 13px;
+    padding-top: 14px;
+    padding-bottom: 12px;
+  }
+}
+
+@media(max-width:991px) {
+  .container-fluid {
+    padding-inline: 15px;
+  }
+}
+
+@media(max-width:767px) {
+  .cta.cta-hero {
+    font-size: 14px;
   }
 }
 
@@ -820,5 +838,11 @@ html::-webkit-scrollbar {
     width: 50px;
     height: 50px;
 
+  }
+
+  .cta.cta-hero {
+    padding-top: 12px;
+    padding-bottom: 11px;
+    font-size: 12px !important;
   }
 }

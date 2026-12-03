@@ -1,6 +1,6 @@
 export default function SplitHeadline({ agencyRef }) {
   return (
-    <h1 className="overflow-visible font-futura-headline font-extrabold text-white text-[56px] leading-[54px] sm:text-[104px] sm:leading-[96px] lg:text-[92px] lg:leading-[84px] xl:text-[112px] xl:leading-[100px] 2xl:text-[166px] 2xl:leading-[148px]">
+    <h1 className="overflow-visible font-futura-headline font-extrabold text-white  max-2xl:max-w-[700px]  max-xl:max-w-[600px]">
       AI-Powered Digital Solutions That Move Buisness{" "}
       <span
         ref={agencyRef}

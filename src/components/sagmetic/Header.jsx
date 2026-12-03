@@ -70,7 +70,7 @@ function Header({ onContactClick }) {
               onClick={closeMobileMenu}
             >
               <img
-                className="max-md:max-w-48 max-lg:w-auto w-50"
+                className="max-md:max-w-48 max-lg:w-auto w-50 max-sm:w-[150px]"
                 src="/images/logo.png"
                 alt="logo"
               />
