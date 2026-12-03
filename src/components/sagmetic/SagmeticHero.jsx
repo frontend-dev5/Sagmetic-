@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -205,7 +204,7 @@ const SagmeticHero = ({
     <section
       ref={heroRef}
       id="home"
-      className="relative w-full overflow-hidden bg-[#050303] text-white flex flex-col justify-between selection:bg-[#DE2D26] selection:text-white pt-[180px]"
+      className="relative w-full overflow-hidden bg-[#050303] text-white flex flex-col justify-between selection:bg-[#DE2D26] selection:text-white pt-[180px] pb-[140px] max-xl:pt-[150px] max-xl:pb-[100px]"
     >
       {/* Animated Background Image */}
       <div
@@ -226,7 +225,7 @@ const SagmeticHero = ({
           >
             <span
               ref={taglineRef}
-              className="inline-block text-[14px] font-semibold tracking-[0.04em] bg-clip-text text-transparent mb-3"
+              className="inline-block text-[14px] max-sm:text-[12px] font-semibold tracking-[0.04em] bg-clip-text text-transparent mb-3 max-sm:max-w-[250px]"
               style={{
                 fontFamily: "'Montserrat', sans-serif",
                 backgroundImage:
@@ -247,7 +246,7 @@ const SagmeticHero = ({
       </div>
 
       {/* Bottom Stats Marquee Strip */}
-      <div className="hero-stats-marquee group relative bg-black/75 overflow-hidden select-none mt-[100px] py-5">
+      {/* <div className="hero-stats-marquee group relative bg-black/75 overflow-hidden select-none mt-[100px] py-5">
         <div className="flex w-max animate-stats-marquee group-hover:[animation-play-state:paused] will-change-transform">
           {[0, 1].map((dupIdx) => (
             <div
@@ -279,26 +278,26 @@ const SagmeticHero = ({
             </div>
           ))}
         </div>
-      </div>
+      </div> */}
 
       {/* Hero Button */}
-      <div className="hero-btn-wrap absolute bottom-0 left-0 mt-14 ml-[100px] bg-black cursor-pointer">
+      <div className="hero-btn-wrap absolute bottom-0 left-0 mt-14 ml-[100px] bg-black cursor-pointer max-xl:ml-[60px] max-sm:ml-[20px]">
         <button
           type="button"
           onClick={() => setContactPopupOpen(true)}
-          className="cta cta-hero cursor-pointer"
+          className="cta cta-white cta-hero cursor-pointer"
         >
           Let's Discuss Your Project
         </button>
 
         <img
-          className="leftcurve absolute -left-[17px] bottom-0"
+          className="leftcurve absolute -left-[17px] bottom-0 max-sm:left-[-16px]"
           src="/src/assets/left-curve.png"
           alt=""
         />
 
         <img
-          className="rightcurve absolute -right-4 bottom-0"
+          className="rightcurve absolute -right-4 bottom-0 max-sm:right-[-16px]"
           src="/src/assets/right-curve.png"
           alt=""
         />
@@ -368,6 +367,24 @@ const SagmeticHero = ({
                 />
               </div>
 
+              {/* Email Field */}
+              <div className="mb-4">
+                <label
+                  htmlFor="email"
+                  className="block font-['Montserrat',sans-serif] text-[16px] font-semibold text-black mb-2"
+                >
+                  Email
+                </label>
+
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="hello@gmail.com"
+                  required
+                  className="w-full h-[58px] px-5 rounded-[12px] border border-[#DC2D26]/40 bg-white text-black placeholder:text-[#D0D0D0] font-['Montserrat',sans-serif] text-[15px] outline-none focus:border-[#DC2D26] focus:ring-2 focus:ring-[#DC2D26]/10 transition-all duration-300"
+                />
+              </div>
               {/* Message Field */}
               <div className="mb-8">
                 <label

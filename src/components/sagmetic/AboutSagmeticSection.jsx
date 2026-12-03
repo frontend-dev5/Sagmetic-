@@ -74,27 +74,28 @@ export default function AboutSagmeticSection({
           </div>
 
           {/* section heading */}
-          <h3 className="overflow-visible font-['Futura_Now_Headline'] text-[#050505] tracking-[-0.02em]">
-            We Design, Code  Build Smart{" "}
+          <h3 className="overflow-visible font-['Futura_Now_Headline'] text-[#050505] tracking-[-0.02em] max-3xl:max-w-[840px] max-2xl:max-w-[600px]">
+            We Design, Code Build Smart{" "}
             <span
               aria-hidden="true"
-              className="inline-flex items-center justify-center w-8 h-8 xl:w-9 xl:h-9 rounded-full bg-[#DC2D26] text-white text-base align-middle ml-1"
+              className="inline-flex items-center justify-center w-8 h-8 xl:w-9 xl:h-9 rounded-full bg-[#DC2D26] text-white text-base align-middle ml-1 max-lg:h-5 max-lg:w-5"
             >
               ✦
-            </span>{" "} <br/>
+            </span>{" "}
+            <br />
             Digital Experiences with the{" "}
-
             <span className="font-instrument italic font-normal text-[#DC2D26]  ">
               Power of AI.
             </span>
           </h3>
 
           {/* Main Content box  */}
-          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-12 lg:gap-10">
-            <div className="flex-1 min-w-0 max-w-[980px]">
+          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between ">
+            {/* left col */}
+            <div className=" w-[60%]  min-w-0 max-xl:w-[60%] max-lg:w-full">
               {/* Paragraphs */}
               <div
-                className="max-w-[700px] text-[#3F3F46] text-[22px] max-3xl:text-[16px] font-normal mt-6"
+                className="max-w-[780px] text-[#3F3F46] text-[22px] max-3xl:text-[16px]  max-2xl:text-[15px] font-normal mt-6 max-sm:text-[14px]"
                 style={{ fontFamily: "'Montserrat', sans-serif" }}
               >
                 <p>
@@ -103,7 +104,7 @@ export default function AboutSagmeticSection({
                   technology.
                 </p>
 
-                <p className="leading-[1.5] mt-6 mb-6">
+                <p className="leading-[1.5] mt-6 mb-6 max-lg:mt-4  max-lg:mb-4">
                   We are a digital solutions company focused on helping
                   businesses transform ideas into meaningful digital products.
                   Our approach goes beyond designing attractive interfaces. We
@@ -121,7 +122,7 @@ export default function AboutSagmeticSection({
               </div>
 
               {/* Buttons */}
-              <div className="mt-14 flex gap-7">
+              <div className="mt-14 flex gap-7 max-2xl:gap-3 max-2xl:mt-[40px] max-sm:flex-col text-center">
                 <a href="" className="cta">
                   Let’s Build Together
                 </a>
@@ -133,18 +134,18 @@ export default function AboutSagmeticSection({
             </div>
 
             {/* Right Column: Arch Side Box */}
-            <div className="w-full lg:w-auto flex justify-center lg:justify-end shrink-0 relative max:3xl:mt-[150px]">
-              <div className="relative w-full max-w-[414px] lg:w-[414px] h-[381px] border border-[#DC2D26]/35 bg-[#DC2D26]/[0.02] rounded-tl-[230px] rounded-tr-[230px] rounded-bl-[10px] rounded-br-[10px] px-6 pt-20 pb-8 flex flex-col items-center justify-center text-center">
-                <div className="absolute top-[50px] right-[50px] -translate-y-1/2 w-14 h-14 flex items-center justify-center">
+            <div className="w-[40%]  flex-none flex justify-center lg:justify-end relative max-3xl:mt-[80px] max-lg:mt-0 max-lg:w-full max-sm:mt-[40px]">
+              <div className="relative w-full w-[514px] lg:w-[414px] h-[421px] border border-[#DC2D26]/35 bg-[#DC2D26]/[0.02] rounded-tl-[230px] rounded-tr-[230px] rounded-bl-[10px] rounded-br-[10px] px-6 pt-20 pb-8 flex flex-col items-center justify-center text-center max-sm:h-[300px]">
+                <div className="absolute top-[50px] right-[50px] -translate-y-1/2 w-14 h-14 flex items-center justify-center max-sm:top-[50px] max-sm:right-[10px]">
                   <img
                     src={smallLogo}
                     alt=""
                     aria-hidden="true"
-                    className="min-w-[100px]"
+                    className="min-w-[100px] max-md:min-w-[80px]"
                   />
                 </div>
 
-                <ul className="space-y-3 text-[#DC2D26] font-instrument-serif text-[26px] sm:text-[30px] leading-[1.2]">
+                <ul className="space-y-3 text-[#DC2D26] font-instrument-serif text-[32px] max-2xl:text-[25px]">
                   {CAPABILITIES.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
