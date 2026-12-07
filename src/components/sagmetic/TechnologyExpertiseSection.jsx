@@ -2,6 +2,7 @@
 const EXPERTISE_ITEMS = [
   {
     id: 1,
+    icon: "images/01.svg",
     image: "expr1.png",
     title: "Understand",
     description:
@@ -9,6 +10,7 @@ const EXPERTISE_ITEMS = [
   },
   {
     id: 2,
+    icon: "images/02.svg",
     image: "expr2.png",
     title: "Strategize",
     description:
@@ -16,6 +18,7 @@ const EXPERTISE_ITEMS = [
   },
   {
     id: 3,
+    icon: "images/03.svg",
     image: "expr3.png",
     title: "Create",
     description:
@@ -23,6 +26,7 @@ const EXPERTISE_ITEMS = [
   },
   {
     id: 4,
+    icon: "images/04.svg",
     image: "expr4.png",
     title: "Deliver",
     description:
@@ -62,9 +66,9 @@ export default function TechnologyExpertiseSection() {
       </div> */}
 
       <div className="container">
-        <div className="relative z-10 max-w-[1600px] mx-auto px-6 sm:px-10 lg:px-16">
-          <div className="max-w-[1160px] mx-auto text-center">
-            <div className="expert-top max-w-[1090px] mx-auto">
+        <div className="relative z-10 ">
+          <div className=" mx-auto text-center">
+            <div className="expert-top  mx-auto">
               <span className="text-[#DC2D26] text-[16px] mb-[10px] mt-[20px] inline-block font-bold font-['Montserrat']">
                 Our Approach
               </span>
@@ -93,13 +97,21 @@ export default function TechnologyExpertiseSection() {
           </div>
 
           {/* Dynamic Expertise Boxes */}
-          <div className="expertise-boxes grid grid-cols-4 gap-[45px] mt-[50px]">
+          <div className="expertise-boxes grid max-md:grid-cols-1 max-xl:grid-cols-2 grid-cols-4 gap-[30px] mt-[50px]">
             {EXPERTISE_ITEMS.map((item) => (
-              <div className="exprt-bx" key={item.id}>
+              <div className="exprt-bx max-2xl:pt-10 pt-12 relative" key={item.id}>
+                <div className="absolute top-0 left-0">
+                  <img
+                    src={item.icon}
+                    alt="Number"   
+                     className="max-2xl:max-w-[115px] max-2xl:h-[80px] object-contain"             
+                  />
+                </div>
                 <div className="exprt-img">
                   <img
                     src={window.getImage(item.image)}
                     alt={item.title}
+                    className="max-md:w-[50px] max-lg:max-w-[55px]"
                   />
                 </div>
 
@@ -107,7 +119,7 @@ export default function TechnologyExpertiseSection() {
                   {item.title}
                 </h6>
 
-                <p className="text-[#524E4E] text-[20px]">
+                <p className="text-[#524E4E] max-lg:text-[16px] max-3xl:text-[17px] text-[18px]">
                   {item.description}
                 </p>
               </div>
